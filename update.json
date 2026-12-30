@@ -1,7 +1,7 @@
 {
- "versionCode": 9,
- "version": "1.8",
+ "versionCode": 10,
+ "version": "1.9",
  "apkUrl": "https://usmandhddi.github.io/noor-e-ramadan/Noor-E-Ramadan.apk",
- "notesUr": "نئی اپڈیٹ v1.8: خالی کارڈز ٹھیک کر دیے، عید اور اس کے بعد رمضان کی خصوصیات (سحری/افطار، روزہ ٹریکر، عشرہ دعا) خود غائب ہو جائیں گی، ایصالِ ثواب والا نام بولڈ اور واضح، API key والا فیچر ہٹا دیا، اور اسلامی رہنما کے سوالات و جوابات اردو میں۔",
- "notesEn": "New update v1.8: empty cards fixed, Ramadan features (Sehar/Iftar, fasting tracker, Ashra dua) disappear at Eid and after, Isal-e-Sawab name bold and clear, API key feature removed, and Islamic Guide questions and answers in Urdu."
+ "notesUr": "نئی اپڈیٹ v1.9: اپڈیٹ بینر ٹھیک کر دیا — ایپ کھلنے، واپس آنے اور انٹرنیٹ آن ہونے پر اپڈیٹ خود چیک ہوگی، اور سیٹنگز میں Update check karein بٹن بھی ہے۔",
+ "notesEn": "New update v1.9: update banner fixed — the app re-checks for updates on open, return and reconnect, and Settings now has a Check for update button."
 }

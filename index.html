@@ -1396,7 +1396,7 @@ const FEATURES=[
 {id:"hijri",icon:"moon",key:"hijriTile",color:"linear-gradient(145deg,#2E7CA6,#123B57)"},
 {id:"zakat",icon:"scale",key:"zakatTile",color:"linear-gradient(145deg,#B8860B,#7A5503)"},
 {id:"guide",icon:"sparkle",key:"guideTile",color:"linear-gradient(145deg,#0E6B47,#06382E)"}];
-function go(page){currentPage=page;document.querySelectorAll(".page").forEach(p=>p.classList.toggle("active",p.id==="page-"+page));
+function go(page){currentPage=page;if(page==="home"&&pendingUpdate&&!updateSnoozed(String(pendingUpdate.versionCode||pendingUpdate.version||"")))showUpdateBanner(pendingUpdate);document.querySelectorAll(".page").forEach(p=>p.classList.toggle("active",p.id==="page-"+page));
  document.querySelectorAll(".nav-btn").forEach(b=>b.classList.toggle("on",b.dataset.page===page||(page!=="home"&&page!=="calendar"&&page!=="quran"&&page!=="dua"&&b.dataset.page==="more")));
  $("topbar").style.display=page==="home"?"flex":"none";window.scrollTo(0,0);renderPage(page);}
 function renderNav(){const navItems=ramadanOver()?NAV.map(n=>n.id==="calendar"?{id:"hijri",icon:"moon",key:"hijriTile"}:n):NAV;$("bottomNav").innerHTML=navItems.map(n=>'<button class="nav-btn'+(n.id===currentPage?" on":"")+'" data-page="'+n.id+'"><span class="nic">'+icon(n.icon)+'</span>'+t(n.key)+'</button>').join("");
@@ -1812,10 +1812,14 @@ function renderSettings(){
  +nativeAzanRow()
  +row("sparkle",t("eidPreview"),t("eidPreviewSub"),'<button class="switch'+(eidPreviewOn()?" on":"")+'" id="swEidPreview" aria-label="'+t("eidPreview")+'"></button>')
  +row("pin",t("location"),t("locationSub"),"")
- +row("sparkle",t("appVersion"),"Noor E Ramadan v"+APP_VERSION,"");
+ +row("sparkle",t("appVersion"),t("updateCurrent")+": Noor E Ramadan v"+APP_VERSION,'<button class="btn primary" id="checkUpdateBtn">'+t("updateCheckBtn")+"</button>")
+ +'<div id="updateCheckResult" class="muted" style="padding:4px 6px 10px;font-size:14px;line-height:1.9" role="status"></div>';
  $("settingsFooter").innerHTML='<span class="ded">'+t("footerDed")+" <b>نور احمد</b></span><span class=\"fdua\">"+t("footerDua")+"</span>";
  $("swTheme").onclick=()=>{theme=theme==="dark"?"light":"dark";store.set("theme",theme);applyTheme();renderSettings();};
  $("swLang").onclick=toggleLang;
+ const cub=$("checkUpdateBtn");if(cub)cub.onclick=async()=>{const res=$("updateCheckResult");if(res)res.textContent=t("updateChecking");cub.disabled=true;
+  const st=await checkForUpdate(true);cub.disabled=false;if(!res)return;
+  res.textContent=st==="available"?t("updateAvailMsg"):st==="latest"?t("updateLatest"):t("updateError");};
  const sep=$("swEidPreview");if(sep)sep.onclick=()=>{store.set("eidPreview",!eidPreviewOn());applyEidTheme();renderNav();renderSettings();};
  $("swAzan").onclick=()=>{azanOn=!azanOn;store.set("azan",azanOn);if(!azanOn)stopAzan();syncNativeAzan();renderSettings();};
  const eb=$("exactBtn");if(eb)eb.onclick=()=>{const na=nativeAzan();if(na)na.openExactAlarmSettings();};
@@ -2285,11 +2289,11 @@ function drawHadithChapter(){
 /* Remote config — GitHub Pages hosting (usmandhddi/noor-e-ramadan); app still works fully offline if unreachable.
    UPDATE_CHECK_URL: JSON like {"versionCode":7,"version":"1.6","apkUrl":"https://…/Noor-E-Ramadan.apk","notesUr":"…","notesEn":"…"}
    CALENDAR_JSON_URL: JSON array (or {"schedule":[…]}) of {"day":1,"date":"2027-02-18","sehar":"05:33","iftar":"18:08"} — overrides embedded calendar, cached on device. */
-const APP_VERSION="1.8",APP_VERSION_CODE=9;
+const APP_VERSION="1.9",APP_VERSION_CODE=10;
 const UPDATE_CHECK_URL="https://usmandhddi.github.io/noor-e-ramadan/update.json";
 const CALENDAR_JSON_URL="https://usmandhddi.github.io/noor-e-ramadan/calendar.json";
-Object.assign(I18N.ur,{guideTile:"اسلامی رہنما",guideSub:"اپنے اسلامی سوالات پوچھیں",guideDesc:"روزہ، نماز، زکوٰۃ، تراویح اور رمضان کے بارے میں سوال پوچھیں — جواب قرآن و حدیث کے حوالے کے ساتھ ملے گا۔",guideModeKb:"آف لائن علمی ذخیرہ",guidePh:"اپنا سوال لکھیں…",guideWelcome:"السلام علیکم! میں آپ کا اسلامی رہنما ہوں۔ روزہ، نماز، زکوٰۃ، تراویح، سحری و افطار یا رمضان کے کسی بھی مسئلے پر سوال پوچھیں، یا نیچے دیے گئے سوالات میں سے کوئی منتخب کریں۔",guideDisclaimer:"یہ رہنمائی عام معلومات کے لیے ہے۔ فتویٰ اور ذاتی مسائل میں مستند مفتی سے ضرور تصدیق کریں۔",guideNoAnswer:"معذرت، اس سوال کا جواب میرے آف لائن ذخیرے میں نہیں ملا۔ سوال کو سادہ الفاظ میں دوبارہ لکھیں، مثلاً: «روزہ کن چیزوں سے ٹوٹتا ہے؟» یا «زکوٰۃ کا نصاب کیا ہے؟»۔ فتویٰ کے مسائل میں مستند مفتی سے رجوع کریں۔",updateTitle:"نئی اپڈیٹ دستیاب ہے",updateBtn:"اپڈیٹ ڈاؤن لوڈ کریں",updateLater:"بعد میں",appVersion:"ایپ ورژن"});
-Object.assign(I18N.en,{guideTile:"Islamic Guide",guideSub:"Ask your Islamic questions",guideDesc:"Ask about fasting, prayer, zakat, tarawih and Ramadan — answers come with Quran and hadith references.",guideModeKb:"Offline knowledge base",guidePh:"Type your question…",guideWelcome:"Assalamu alaikum! I am your Islamic Guide. Ask me about fasting, prayer, zakat, tarawih, sehar and iftar, or any Ramadan matter — or pick one of the suggested questions below.",guideDisclaimer:"This guidance is general information. For fatwa and personal matters, please confirm with a qualified mufti.",guideNoAnswer:"Sorry, I could not find this in my offline knowledge base. Please rephrase simply, e.g. \"What breaks the fast?\" or \"What is the zakat nisab?\". For fatwa matters, consult a qualified mufti.",updateTitle:"A new update is available",updateBtn:"Download update",updateLater:"Later",appVersion:"App version"});
+Object.assign(I18N.ur,{guideTile:"اسلامی رہنما",guideSub:"اپنے اسلامی سوالات پوچھیں",guideDesc:"روزہ، نماز، زکوٰۃ، تراویح اور رمضان کے بارے میں سوال پوچھیں — جواب قرآن و حدیث کے حوالے کے ساتھ ملے گا۔",guideModeKb:"آف لائن علمی ذخیرہ",guidePh:"اپنا سوال لکھیں…",guideWelcome:"السلام علیکم! میں آپ کا اسلامی رہنما ہوں۔ روزہ، نماز، زکوٰۃ، تراویح، سحری و افطار یا رمضان کے کسی بھی مسئلے پر سوال پوچھیں، یا نیچے دیے گئے سوالات میں سے کوئی منتخب کریں۔",guideDisclaimer:"یہ رہنمائی عام معلومات کے لیے ہے۔ فتویٰ اور ذاتی مسائل میں مستند مفتی سے ضرور تصدیق کریں۔",guideNoAnswer:"معذرت، اس سوال کا جواب میرے آف لائن ذخیرے میں نہیں ملا۔ سوال کو سادہ الفاظ میں دوبارہ لکھیں، مثلاً: «روزہ کن چیزوں سے ٹوٹتا ہے؟» یا «زکوٰۃ کا نصاب کیا ہے؟»۔ فتویٰ کے مسائل میں مستند مفتی سے رجوع کریں۔",updateTitle:"نئی اپڈیٹ دستیاب ہے",updateBtn:"اپڈیٹ ڈاؤن لوڈ کریں",updateLater:"بعد میں",appVersion:"ایپ ورژن",updateCheckBtn:"Update check karein",updateChecking:"اپڈیٹ چیک ہو رہی ہے…",updateLatest:"آپ کے پاس تازہ ترین ورژن ہے",updateAvailMsg:"نئی اپڈیٹ دستیاب ہے — ہوم پر بینر سے ڈاؤن لوڈ کریں",updateError:"انٹرنیٹ سے رابطہ نہیں ہوا — انٹرنیٹ آن کر کے دوبارہ کوشش کریں",updateCurrent:"موجودہ ورژن"});
+Object.assign(I18N.en,{guideTile:"Islamic Guide",guideSub:"Ask your Islamic questions",guideDesc:"Ask about fasting, prayer, zakat, tarawih and Ramadan — answers come with Quran and hadith references.",guideModeKb:"Offline knowledge base",guidePh:"Type your question…",guideWelcome:"Assalamu alaikum! I am your Islamic Guide. Ask me about fasting, prayer, zakat, tarawih, sehar and iftar, or any Ramadan matter — or pick one of the suggested questions below.",guideDisclaimer:"This guidance is general information. For fatwa and personal matters, please confirm with a qualified mufti.",guideNoAnswer:"Sorry, I could not find this in my offline knowledge base. Please rephrase simply, e.g. \"What breaks the fast?\" or \"What is the zakat nisab?\". For fatwa matters, consult a qualified mufti.",updateTitle:"A new update is available",updateBtn:"Download update",updateLater:"Later",appVersion:"App version",updateCheckBtn:"Check for update",updateChecking:"Checking for update…",updateLatest:"You already have the latest version",updateAvailMsg:"A new update is available — download it from the banner on Home",updateError:"Could not reach the internet — turn internet on and try again",updateCurrent:"Current version"});
 const GUIDE_CHIPS=[
  {ur:"روزہ کن چیزوں سے ٹوٹتا ہے؟",en:"What breaks the fast?"},
  {ur:"زکوٰۃ کا نصاب اور حساب کیا ہے؟",en:"What is the zakat nisab and rate?"},
@@ -2470,23 +2474,54 @@ function versionNewer(remote){
   for(let i=0;i<Math.max(a.length,b.length);i++){if((a[i]||0)>(b[i]||0))return true;if((a[i]||0)<(b[i]||0))return false;}}
  return false;
 }
-async function checkForUpdate(){
- if(!UPDATE_CHECK_URL)return;
- try{const r=await fetch(UPDATE_CHECK_URL,{cache:"no-store"});if(!r.ok)return;
-  const j=await r.json();if(!versionNewer(j))return;
-  const key=String(j.versionCode||j.version||"");
-  if(store.get("updateDismissed","")===key)return;
-  const url=j.apkUrl||j.downloadUrl||j.url||"";if(!/^https:\/\//.test(url))return;
-  const notes=lang==="ur"?(j.notesUr||j.notes||""):(j.notesEn||j.notes||"");
-  const banner=$("updateBanner");if(!banner)return;
-  banner.innerHTML='<h3>'+icon("sparkle")+"<span>"+t("updateTitle")+" · v"+esc(j.version||key)+"</span></h3>"
-   +(notes?'<p>'+esc(notes)+"</p>":"")
-   +'<div class="ub-btns"><a class="ub-dl" href="'+esc(url)+'" target="_blank" rel="noopener">'+t("updateBtn")+'</a>'
-   +'<button class="ub-later" id="updateLaterBtn">'+t("updateLater")+"</button></div>";
-  banner.classList.add("show");
-  $("updateLaterBtn").onclick=()=>{store.set("updateDismissed",key);banner.classList.remove("show");};
- }catch(e){}
+/* v1.9 banner reliability: re-check on load/visible/focus/pageshow/online
+   (throttled 60s), manual Settings check ignores throttle+snooze,
+   "Later" snoozes 12h only, cache-busted fetch for WebView cache. */
+let lastUpdateCheck=0,updateCheckBusy=false,pendingUpdate=null;
+function updateSnoozed(key){
+ const sn=store.get("updateSnooze",null);
+ return !!(sn&&sn.key===key&&typeof sn.until==="number"&&Date.now()<sn.until);
 }
+function showUpdateBanner(j){
+ pendingUpdate=j;
+ const key=String(j.versionCode||j.version||"");
+ const url=j.apkUrl||j.downloadUrl||j.url||"";
+ const notes=lang==="ur"?(j.notesUr||j.notes||""):(j.notesEn||j.notes||"");
+ const banner=$("updateBanner");if(!banner)return;
+ banner.innerHTML='<h3>'+icon("sparkle")+"<span>"+t("updateTitle")+" · v"+esc(j.version||key)+"</span></h3>"
+  +(notes?'<p>'+esc(notes)+"</p>":"")
+  +'<div class="ub-btns"><a class="ub-dl" href="'+esc(url)+'" target="_blank" rel="noopener">'+t("updateBtn")+'</a>'
+  +'<button class="ub-later" id="updateLaterBtn">'+t("updateLater")+"</button></div>";
+ banner.classList.add("show");
+ const lb=$("updateLaterBtn");
+ if(lb)lb.onclick=()=>{store.set("updateSnooze",{key:key,until:Date.now()+12*3600*1000});banner.classList.remove("show");};
+}
+async function checkForUpdate(manual){
+ if(!UPDATE_CHECK_URL)return "error";
+ const now=Date.now();
+ if(updateCheckBusy)return pendingUpdate?"available":"error";
+ if(!manual&&now-lastUpdateCheck<60000)return pendingUpdate?"available":"latest";
+ lastUpdateCheck=now;updateCheckBusy=true;
+ try{
+  const sep=UPDATE_CHECK_URL.indexOf("?")>=0?"&":"?";
+  const r=await fetch(UPDATE_CHECK_URL+sep+"t="+now,{cache:"no-store"});
+  if(!r.ok)return "error";
+  const j=await r.json();
+  if(!versionNewer(j)){pendingUpdate=null;const b=$("updateBanner");if(b)b.classList.remove("show");return "latest";}
+  const key=String(j.versionCode||j.version||"");
+  const url=j.apkUrl||j.downloadUrl||j.url||"";
+  if(!/^https:\/\//.test(url))return "error";
+  pendingUpdate=j;
+  if(!manual&&updateSnoozed(key))return "available";
+  showUpdateBanner(j);
+  return "available";
+ }catch(e){return "error";}
+ finally{updateCheckBusy=false;}
+}
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)checkForUpdate();});
+window.addEventListener("focus",()=>checkForUpdate());
+window.addEventListener("pageshow",()=>checkForUpdate());
+window.addEventListener("online",()=>checkForUpdate());
 
 /* ================= THEME / LANG / INIT ================= */
 function applyTheme(){document.documentElement.dataset.theme=theme;
