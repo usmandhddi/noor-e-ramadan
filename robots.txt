@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://usmandhddi.github.io/noor-e-ramadan/sitemap.xml
