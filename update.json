@@ -1,7 +1,7 @@
 {
- "versionCode": 14,
- "version": "2.3",
+ "versionCode": 15,
+ "version": "2.4",
  "apkUrl": "https://usmandhddi.github.io/noor-e-ramadan/Noor-E-Ramadan.apk",
- "notesUr": "نئی اپڈیٹ v2.3: قرآن سادہ مکمل لائنوں میں، 15/16 لائن والے مصحف کی طرح صفحہ بہ صفحہ۔ ترجمہ ہمیشہ اردو میں پہلے، English کا بٹن قرآن میں ہی۔ Settings کے بٹنوں کی ترتیب بھی ٹھیک کر دی۔",
- "notesEn": "New update v2.3: Quran in simple complete flowing lines, page by page like a 15/16-line mushaf. Urdu translation by default with an English toggle in the reader. Settings buttons tidied."
+ "notesUr": "نئی اپڈیٹ v2.4: Settings میں ایپ کے بارے میں اور رابطہ شامل — عثمان کی ای میل اور واٹس ایپ نمبر، ایک ٹیپ سے ای میل، واٹس ایپ یا کال۔",
+ "notesEn": "New update v2.4: About & Contact added in Settings — Usman's email and WhatsApp number, one tap to email, WhatsApp or call."
 }
