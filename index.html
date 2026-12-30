@@ -2291,7 +2291,7 @@ function drawHadithChapter(){
 /* Remote config — GitHub Pages hosting (usmandhddi/noor-e-ramadan); app still works fully offline if unreachable.
    UPDATE_CHECK_URL: JSON like {"versionCode":7,"version":"1.6","apkUrl":"https://…/Noor-E-Ramadan.apk","notesUr":"…","notesEn":"…"}
    CALENDAR_JSON_URL: JSON array (or {"schedule":[…]}) of {"day":1,"date":"2027-02-18","sehar":"05:33","iftar":"18:08"} — overrides embedded calendar, cached on device. */
-const APP_VERSION="2.0",APP_VERSION_CODE=11;
+const APP_VERSION="2.1",APP_VERSION_CODE=12;
 const UPDATE_CHECK_URL="https://usmandhddi.github.io/noor-e-ramadan/update.json";
 const CALENDAR_JSON_URL="https://usmandhddi.github.io/noor-e-ramadan/calendar.json";
 Object.assign(I18N.ur,{guideTile:"اسلامی رہنما",guideSub:"اپنے اسلامی سوالات پوچھیں",guideDesc:"روزہ، نماز، زکوٰۃ، تراویح اور رمضان کے بارے میں سوال پوچھیں — جواب قرآن و حدیث کے حوالے کے ساتھ ملے گا۔",guideModeKb:"آف لائن علمی ذخیرہ",guidePh:"اپنا سوال لکھیں…",guideWelcome:"السلام علیکم! میں آپ کا اسلامی رہنما ہوں۔ روزہ، نماز، زکوٰۃ، تراویح، سحری و افطار یا رمضان کے کسی بھی مسئلے پر سوال پوچھیں، یا نیچے دیے گئے سوالات میں سے کوئی منتخب کریں۔",guideDisclaimer:"یہ رہنمائی عام معلومات کے لیے ہے۔ فتویٰ اور ذاتی مسائل میں مستند مفتی سے ضرور تصدیق کریں۔",guideNoAnswer:"معذرت، اس سوال کا جواب میرے آف لائن ذخیرے میں نہیں ملا۔ سوال کو سادہ الفاظ میں دوبارہ لکھیں، مثلاً: «روزہ کن چیزوں سے ٹوٹتا ہے؟» یا «زکوٰۃ کا نصاب کیا ہے؟»۔ فتویٰ کے مسائل میں مستند مفتی سے رجوع کریں۔",updateTitle:"نئی اپڈیٹ دستیاب ہے",updateBtn:"اپڈیٹ ڈاؤن لوڈ کریں",updateLater:"بعد میں",appVersion:"ایپ ورژن",updateCheckBtn:"Update check karein",updateChecking:"اپڈیٹ چیک ہو رہی ہے…",updateLatest:"آپ کے پاس تازہ ترین ورژن ہے",updateAvailMsg:"نئی اپڈیٹ دستیاب ہے — ہوم پر بینر سے ڈاؤن لوڈ کریں",updateError:"انٹرنیٹ سے رابطہ نہیں ہوا — انٹرنیٹ آن کر کے دوبارہ کوشش کریں",updateCurrent:"موجودہ ورژن"});
@@ -2529,6 +2529,24 @@ function updateSnoozed(key){
  const sn=store.get("updateSnooze",null);
  return !!(sn&&sn.key===key&&typeof sn.until==="number"&&Date.now()<sn.until);
 }
+/* v2.1 download fix: plain <a target="_blank"> does nothing inside the
+   Android WebView (no download handler / no new-window support), so the
+   banner button now calls the native bridge first (DownloadManager),
+   then falls back to window.open, then same-window navigation. */
+function downloadUpdate(url){
+ if(!/^https:\/\//.test(url||""))return;
+ try{
+  const bridge=window.AndroidAzan;
+  if(bridge&&typeof bridge.downloadUpdate==="function"){
+   bridge.downloadUpdate(url);return;
+  }
+ }catch(e){}
+ try{
+  const w=window.open(url,"_blank","noopener");
+  if(w)return;
+ }catch(e){}
+ window.location.href=url;
+}
 function showUpdateBanner(j){
  pendingUpdate=j;
  const key=String(j.versionCode||j.version||"");
@@ -2537,9 +2555,11 @@ function showUpdateBanner(j){
  const banner=$("updateBanner");if(!banner)return;
  banner.innerHTML='<h3>'+icon("sparkle")+"<span>"+t("updateTitle")+" · v"+esc(j.version||key)+"</span></h3>"
   +(notes?'<p>'+esc(notes)+"</p>":"")
-  +'<div class="ub-btns"><a class="ub-dl" href="'+esc(url)+'" target="_blank" rel="noopener">'+t("updateBtn")+'</a>'
+  +'<div class="ub-btns"><button class="ub-dl" id="updateDownloadBtn" type="button">'+t("updateBtn")+'</button>'
   +'<button class="ub-later" id="updateLaterBtn">'+t("updateLater")+"</button></div>";
  banner.classList.add("show");
+ const db=$("updateDownloadBtn");
+ if(db)db.onclick=()=>downloadUpdate(url);
  const lb=$("updateLaterBtn");
  if(lb)lb.onclick=()=>{store.set("updateSnooze",{key:key,until:Date.now()+12*3600*1000});banner.classList.remove("show");};
 }
