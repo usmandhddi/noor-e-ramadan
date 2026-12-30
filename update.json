@@ -1,1 +1,7 @@
-{"apkUrl":"https://usmandhddi.github.io/noor-e-ramadan/Noor-E-Ramadan.apk","notesEn":"New update: ahadees are now chapter-wise — book, then chapter, then its hadiths. New app icon, and calendar/update checks are now automatic.","notesUr":"نئی اپڈیٹ: احادیث اب ابواب کے مطابق ہیں — کتاب، پھر باب، پھر اس باب کی احادیث۔ نیا ایپ آئیکن، اور کیلنڈر و اپڈیٹ اب خودکار طور پر چیک ہوں گے۔","version":"1.6","versionCode":7}
+{
+ "versionCode": 8,
+ "version": "1.7",
+ "apkUrl": "https://usmandhddi.github.io/noor-e-ramadan/Noor-E-Ramadan.apk",
+ "notesUr": "نئی اپڈیٹ v1.7: آئیکن پر نام نورِ رمضان، اسلامی (ہجری) کیلنڈر، آن لائن رمضان اوقات خودکار اپڈیٹ (بہاولنگر)، عید کے تین دن خاص عید انٹرفیس، اور زکوٰۃ و عشر کیلکولیٹر۔",
+ "notesEn": "New update v1.7: app icon with Noor E Ramadan name, Islamic (Hijri) calendar, online Ramadan timings auto-update for Bahawalnagar, special Eid interface for Eid's 3 days, and Zakat & Ushr calculator."
+}
