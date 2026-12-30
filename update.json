@@ -1,7 +1,7 @@
 {
- "versionCode": 10,
- "version": "1.9",
+ "versionCode": 11,
+ "version": "2.0",
  "apkUrl": "https://usmandhddi.github.io/noor-e-ramadan/Noor-E-Ramadan.apk",
- "notesUr": "نئی اپڈیٹ v1.9: اپڈیٹ بینر ٹھیک کر دیا — ایپ کھلنے، واپس آنے اور انٹرنیٹ آن ہونے پر اپڈیٹ خود چیک ہوگی، اور سیٹنگز میں Update check karein بٹن بھی ہے۔",
- "notesEn": "New update v1.9: update banner fixed — the app re-checks for updates on open, return and reconnect, and Settings now has a Check for update button."
+ "notesUr": "نئی اپڈیٹ v2.0: اسلامی رہنما اب لکھا ہوا سوال سمجھتا ہے — Roman Urdu میں بات کریں تو Roman Urdu میں جواب، اردو میں لکھیں تو اردو جواب، English میں لکھیں تو English جواب۔ نئے موضوعات بھی شامل ہیں۔",
+ "notesEn": "New update v2.0: Islamic Guide now understands written questions — write in Roman Urdu and it replies in Roman Urdu, Urdu script gets Urdu, English gets English. New topics added too."
 }
