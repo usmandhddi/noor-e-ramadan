@@ -296,10 +296,19 @@ main{padding:0 16px calc(96px + env(safe-area-inset-bottom))}
 .switch.on{background:var(--green)}
 .switch.on::after{transform:translateX(-22px)}
 [dir="ltr"] .switch.on::after{transform:translateX(22px)}
-.footer{text-align:center;margin:28px 0 6px;color:var(--text);font-size:16.5px;font-weight:700;line-height:2.1}
-.footer .ded{display:block;font-size:19px;font-weight:900;color:var(--text);letter-spacing:.1px}
-.footer b{color:var(--gold-deep);font-weight:900;font-size:21px}
-.footer .fdua{font-weight:700;color:var(--text)}
+/* v2.6: Isal-e-Sawab dedication — emerald/gold ornate card */
+.footer{position:relative;text-align:center;margin:30px 2px 10px;padding:30px 20px 24px;border-radius:26px;overflow:hidden;color:#fff8e7;background:radial-gradient(120% 90% at 50% -10%,rgba(212,175,55,.38),transparent 55%),radial-gradient(90% 70% at 85% 110%,rgba(212,175,55,.22),transparent 60%),linear-gradient(160deg,#0b5d43 0%,#07402e 55%,#052e21 100%);border:2px solid #d4af37;box-shadow:0 14px 34px rgba(5,46,33,.35),0 0 0 5px rgba(212,175,55,.14),inset 0 0 0 1px rgba(255,248,231,.35),inset 0 1px 0 rgba(255,255,255,.25)}
+.footer::before{content:"";position:absolute;inset:8px;border:1px solid rgba(212,175,55,.65);border-radius:20px;pointer-events:none}
+.footer::after{content:"";position:absolute;top:-46px;inset-inline-start:50%;transform:translateX(-50%);width:150px;height:92px;border:2px solid rgba(212,175,55,.5);border-bottom:none;border-radius:90px 90px 0 0;pointer-events:none}
+[dir="rtl"] .footer::after{transform:translateX(50%)}
+.footer .fcrescent{display:flex;justify-content:center;margin-bottom:6px;filter:drop-shadow(0 0 9px rgba(212,175,55,.85))}
+.footer .ded{display:block;font-size:19px;font-weight:900;color:#ffe9a8;letter-spacing:.2px;line-height:2}
+.footer .ded b{display:block;color:#fff;font-weight:900;font-size:27px;line-height:1.9;text-shadow:0 2px 14px rgba(212,175,55,.65)}
+.footer .fline{display:flex;align-items:center;gap:10px;margin:12px 6px 10px;color:#d4af37;font-size:13px}
+.footer .fline::before,.footer .fline::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,#d4af37,transparent)}
+.footer .fdua-ar{display:block;font-size:21px;font-weight:700;line-height:2.2;color:#fff8e7}
+.footer .fdua{display:block;margin-top:4px;font-size:15.5px;font-weight:700;line-height:2.1;color:#ffe9a8}
+@media (prefers-reduced-motion:no-preference){.footer .fcrescent{animation:fglow 3.2s ease-in-out infinite}@keyframes fglow{0%,100%{filter:drop-shadow(0 0 6px rgba(212,175,55,.6))}50%{filter:drop-shadow(0 0 14px rgba(212,175,55,1))}}}
 /* v1.8: Ramadan season over (Eid and after) — Ramadan-specific UI disappears */
 body.ramadan-over #countdownCard,body.ramadan-over .fasting-card,body.ramadan-over #ashraCard,
 body.ramadan-over #prayerSI,body.ramadan-over #approxNote,body.ramadan-over .hero-fast-chip{display:none!important}
@@ -1207,7 +1216,7 @@ const I18N={
 ur:{city:"بہاولنگر، پاکستان",nextPrayer:"اگلی نماز",fastNo:"روزہ نمبر",nowTime:"موجودہ وقت",
 seharEnd:"سحری ختم (فجر)",iftar:"افطار (مغرب)",features:"خصوصیات",hadithTitle:"آج کی حدیث",
 anotherHadith:"ایک اور حدیث",dailyAyat:"آج کی آیت",share:"شیئر کریں",
-footerDed:"برائے ایصالِ ثواب:",footerDua:"اللہ تعالیٰ ان کی مغفرت فرمائے اور درجات بلند فرمائے۔ آمین",
+footerDed:"برائے ایصالِ ثواب:",footerDua:"اے اللہ! ان کی مغفرت فرما، ان پر رحم فرما، انہیں عافیت عطا فرما اور ان سے درگزر فرما۔ آمین",
 approxNote:"اوقات تقریبی ہیں — مقامی مسجد کے اوقات سے تصدیق کر لیں۔ رمضان 1448ھ کا متوقع آغاز: 8 فروری 2027ء (چاند پر منحصر)۔",
 prayerTimes:"نماز کے اوقات",prayerNote:"بہاولنگر کے تقریبی اوقات — رمضان میں فجر و مغرب روزانہ کے شیڈول کے مطابق۔",
 quranParas:"قرآن مجید — 30 پارے",quranNote:"پارے پر کلک کریں — quran.com پر نیا ٹیب کھلے گا۔",para:"پارہ",
@@ -1232,7 +1241,7 @@ ashraOf:"عشرہ",ofRamadan:"رمضان المبارک"},
 en:{city:"Bahawalnagar, Pakistan",nextPrayer:"Next Prayer",fastNo:"Fast #",nowTime:"Current Time",
 seharEnd:"Sehar Ends (Fajr)",iftar:"Iftar (Maghrib)",features:"Features",hadithTitle:"Hadith of the Day",
 anotherHadith:"Another Hadith",dailyAyat:"Ayat of the Day",share:"Share",
-footerDed:"For Isal-e-Sawab:",footerDua:"May Allah forgive him and raise his ranks. Ameen",
+footerDed:"For Isal-e-Sawab:",footerDua:"O Allah, forgive him, have mercy on him, grant him well-being and pardon him. Ameen",
 approxNote:"Times are approximate — please confirm with your local masjid. Ramadan 1448 expected to begin 8 Feb 2027 (moon-dependent).",
 prayerTimes:"Prayer Times",prayerNote:"Approximate times for Bahawalnagar — in Ramadan, Fajr & Maghrib follow the daily schedule.",
 quranParas:"Quran — 30 Paras",quranNote:"Tap a para — opens quran.com in a new tab.",para:"Para",
@@ -1478,6 +1487,7 @@ const PRIMARY_TILES=[
  {id:"dua",icon:"hands",key:"duaTile",sub:"duaSub",tint:"#E3F0F7",fg:"#1D4E6B"},
  {id:"prayer",icon:"sparkle",key:"prayerTimesTile",sub:"prayerSub",gold:true}];
 function primaryTileHTML(f){return '<button class="tile ptile'+(f.gold?" gold-tile":"")+'" data-go="'+f.id+'"><span class="circ" style="background:'+(f.tint||"transparent")+';color:'+(f.fg||"#fff")+'">'+icon(f.icon)+'</span><div class="nm">'+t(f.key)+'</div><div class="ds">'+t(f.sub)+'</div></button>';}
+function footerHTML(){return '<span class="fcrescent"><svg width="44" height="44" viewBox="0 0 48 48" fill="none" aria-hidden="true"><path d="M33 30.5A15.5 15.5 0 1 1 17.5 15 12.4 12.4 0 1 0 33 30.5Z" fill="#d4af37"/><path d="M35.5 8l1.7 4.3L41.5 14l-4.3 1.7-1.7 4.3-1.7-4.3L29.5 14l4.3-1.7L35.5 8Z" fill="#ffe9a8"/></svg></span>'+'<span class="ded">'+t("footerDed")+'<b>نور احمد مرحوم</b></span>'+'<span class="fline">۞</span>'+'<span class="fdua-ar" dir="rtl" lang="ar">اللّٰهُمَّ اغْفِرْ لَهُ وَارْحَمْهُ وَعَافِهِ وَاعْفُ عَنْهُ</span>'+'<span class="fdua">'+t("footerDua")+'</span>';}
 function renderHome(){
  const now=new Date(),row=todayRow(),np=nextPrayerInfo(now),list=prayerTimesToday(),cur=currentPrayerId(now);
  $("appTitle").textContent=t("appName");document.title=t("appName")+" — Noor E Ramadan";
@@ -1519,7 +1529,7 @@ function renderHome(){
  renderAshra();renderDaily();
  $("liveStatus").innerHTML='<span class="live-chip'+(liveOk?"":" off")+'"><span class="dot"></span>'+(liveOk?t("liveUpdated"):t("offlineData"))+"</span>";
  $("approxNote").textContent=t("approxNote");
- $("homeFooter").innerHTML='<span class="ded">'+t("footerDed")+" <b>نور احمد</b></span><span class=\"fdua\">"+t("footerDua")+"</span>";
+$("homeFooter").innerHTML=footerHTML();
  tick();syncNativeAzan();
 }
 function currentAshra(){const row=todayRow();let idx=0;
@@ -1939,7 +1949,7 @@ function renderSettings(){
   +'<a class="wa" href="https://wa.me/923324258004">WhatsApp: 0332 4258004</a>'
   +'<a class="call" href="tel:+923324258004">☎ '+t("contactCall")+': 0332 4258004</a>'
   +'</div><div class="cver">Noor E Ramadan v'+APP_VERSION+'</div></div>';
- $("settingsFooter").innerHTML='<span class="ded">'+t("footerDed")+" <b>نور احمد</b></span><span class=\"fdua\">"+t("footerDua")+"</span>";
+ $("settingsFooter").innerHTML=footerHTML();
  $("swTheme").onclick=()=>{theme=theme==="dark"?"light":"dark";store.set("theme",theme);applyTheme();renderSettings();};
  $("swLang").onclick=toggleLang;
  const cub=$("checkUpdateBtn");if(cub)cub.onclick=async()=>{const res=$("updateCheckResult");if(res)res.textContent=t("updateChecking");cub.disabled=true;
@@ -1960,7 +1970,7 @@ function renderMore(){
  $("moreTitle").textContent=t("more");
  const items=FEATURES.filter(f=>!(ramadanOver()&&(f.id==="tracker"||f.id==="calendar"))).concat([{id:"settings",icon:"gear",key:"settingsTile",color:"linear-gradient(145deg,#8A7A5F,#5F5138)"}]);
  $("moreTiles").innerHTML=items.map(tileHTML).join("");bindTiles($("moreTiles"));
- $("moreFooter").innerHTML='<span class="ded">'+t("footerDed")+" <b>نور احمد</b></span><span class=\"fdua\">"+t("footerDua")+"</span>";
+ $("moreFooter").innerHTML=footerHTML();
 }
 function renderPage(page){
  if(page==="home")renderHome();
@@ -2414,7 +2424,7 @@ function drawHadithChapter(){
 /* Remote config — GitHub Pages hosting (usmandhddi/noor-e-ramadan); app still works fully offline if unreachable.
    UPDATE_CHECK_URL: JSON like {"versionCode":7,"version":"1.6","apkUrl":"https://…/Noor-E-Ramadan.apk","notesUr":"…","notesEn":"…"}
    CALENDAR_JSON_URL: JSON array (or {"schedule":[…]}) of {"day":1,"date":"2027-02-18","sehar":"05:33","iftar":"18:08"} — overrides embedded calendar, cached on device. */
-const APP_VERSION="2.5",APP_VERSION_CODE=16;
+const APP_VERSION="2.6",APP_VERSION_CODE=17;
 const UPDATE_CHECK_URL="https://usmandhddi.github.io/noor-e-ramadan/update.json";
 const CALENDAR_JSON_URL="https://usmandhddi.github.io/noor-e-ramadan/calendar.json";
 Object.assign(I18N.ur,{guideTile:"اسلامی رہنما",guideSub:"اپنے اسلامی سوالات پوچھیں",guideDesc:"روزہ، نماز، زکوٰۃ، تراویح اور رمضان کے بارے میں سوال پوچھیں — جواب قرآن و حدیث کے حوالے کے ساتھ ملے گا۔",guideModeKb:"آف لائن علمی ذخیرہ",guidePh:"اپنا سوال لکھیں…",guideWelcome:"السلام علیکم! میں آپ کا اسلامی رہنما ہوں۔ روزہ، نماز، زکوٰۃ، تراویح، سحری و افطار یا رمضان کے کسی بھی مسئلے پر سوال پوچھیں، یا نیچے دیے گئے سوالات میں سے کوئی منتخب کریں۔",guideDisclaimer:"یہ رہنمائی عام معلومات کے لیے ہے۔ فتویٰ اور ذاتی مسائل میں مستند مفتی سے ضرور تصدیق کریں۔",guideNoAnswer:"معذرت، اس سوال کا جواب میرے آف لائن ذخیرے میں نہیں ملا۔ سوال کو سادہ الفاظ میں دوبارہ لکھیں، مثلاً: «روزہ کن چیزوں سے ٹوٹتا ہے؟» یا «زکوٰۃ کا نصاب کیا ہے؟»۔ فتویٰ کے مسائل میں مستند مفتی سے رجوع کریں۔",updateTitle:"نئی اپڈیٹ دستیاب ہے",updateBtn:"اپڈیٹ ڈاؤن لوڈ کریں",updateLater:"بعد میں",appVersion:"ایپ ورژن",aboutContact:"ایپ کے بارے میں اور رابطہ",aboutApp:"نورِ رمضان — بہاولنگر",aboutBy:"تیار کردہ: عثمان",contactEmail:"ای میل",contactWhatsApp:"واٹس ایپ",contactCall:"کال کریں",contactNote:"تجاویز، مسائل یا رابطے کے لیے:",updateCheckBtn:"Update check karein",updateChecking:"اپڈیٹ چیک ہو رہی ہے…",updateLatest:"آپ کے پاس تازہ ترین ورژن ہے",updateAvailMsg:"نئی اپڈیٹ دستیاب ہے — ہوم پر بینر سے ڈاؤن لوڈ کریں",updateError:"انٹرنیٹ سے رابطہ نہیں ہوا — انٹرنیٹ آن کر کے دوبارہ کوشش کریں",updateCurrent:"موجودہ ورژن"});
