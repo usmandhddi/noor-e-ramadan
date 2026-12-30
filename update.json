@@ -1,7 +1,7 @@
 {
- "versionCode": 8,
- "version": "1.7",
+ "versionCode": 9,
+ "version": "1.8",
  "apkUrl": "https://usmandhddi.github.io/noor-e-ramadan/Noor-E-Ramadan.apk",
- "notesUr": "نئی اپڈیٹ v1.7: آئیکن پر نام نورِ رمضان، اسلامی (ہجری) کیلنڈر، آن لائن رمضان اوقات خودکار اپڈیٹ (بہاولنگر)، عید کے تین دن خاص عید انٹرفیس، اور زکوٰۃ و عشر کیلکولیٹر۔",
- "notesEn": "New update v1.7: app icon with Noor E Ramadan name, Islamic (Hijri) calendar, online Ramadan timings auto-update for Bahawalnagar, special Eid interface for Eid's 3 days, and Zakat & Ushr calculator."
+ "notesUr": "نئی اپڈیٹ v1.8: خالی کارڈز ٹھیک کر دیے، عید اور اس کے بعد رمضان کی خصوصیات (سحری/افطار، روزہ ٹریکر، عشرہ دعا) خود غائب ہو جائیں گی، ایصالِ ثواب والا نام بولڈ اور واضح، API key والا فیچر ہٹا دیا، اور اسلامی رہنما کے سوالات و جوابات اردو میں۔",
+ "notesEn": "New update v1.8: empty cards fixed, Ramadan features (Sehar/Iftar, fasting tracker, Ashra dua) disappear at Eid and after, Isal-e-Sawab name bold and clear, API key feature removed, and Islamic Guide questions and answers in Urdu."
 }

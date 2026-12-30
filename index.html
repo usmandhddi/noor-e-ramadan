@@ -268,8 +268,14 @@ main{padding:0 16px calc(96px + env(safe-area-inset-bottom))}
 .switch.on{background:var(--green)}
 .switch.on::after{transform:translateX(-24px)}
 [dir="ltr"] .switch.on::after{transform:translateX(24px)}
-.footer{text-align:center;margin:28px 0 6px;color:var(--text2);font-size:15px;line-height:2.1}
-.footer b{color:var(--gold-deep)}
+.footer{text-align:center;margin:28px 0 6px;color:var(--text);font-size:16.5px;font-weight:700;line-height:2.1}
+.footer .ded{display:block;font-size:19px;font-weight:900;color:var(--text);letter-spacing:.1px}
+.footer b{color:var(--gold-deep);font-weight:900;font-size:21px}
+.footer .fdua{font-weight:700;color:var(--text)}
+/* v1.8: Ramadan season over (Eid and after) — Ramadan-specific UI disappears */
+body.ramadan-over #countdownCard,body.ramadan-over .fasting-card,body.ramadan-over #ashraCard,
+body.ramadan-over #prayerSI,body.ramadan-over #approxNote,body.ramadan-over .hero-fast-chip{display:none!important}
+.chat-chip .chip-en{display:block;font-size:11.5px;font-weight:600;opacity:.72;line-height:1.5}
 /* Bottom nav */
 .bottom-nav{position:fixed;bottom:0;inset-inline:0;max-width:480px;margin:0 auto;background:color-mix(in srgb,var(--card) 92%,transparent);backdrop-filter:blur(14px);border-top:1px solid var(--border);display:grid;grid-template-columns:repeat(5,1fr);padding:8px 6px calc(8px + env(safe-area-inset-bottom));z-index:30}
 .nav-btn{display:flex;flex-direction:column;align-items:center;gap:2px;min-height:56px;justify-content:center;border-radius:var(--r-md);color:var(--text2);font-size:12px;font-weight:700}
@@ -1393,7 +1399,7 @@ const FEATURES=[
 function go(page){currentPage=page;document.querySelectorAll(".page").forEach(p=>p.classList.toggle("active",p.id==="page-"+page));
  document.querySelectorAll(".nav-btn").forEach(b=>b.classList.toggle("on",b.dataset.page===page||(page!=="home"&&page!=="calendar"&&page!=="quran"&&page!=="dua"&&b.dataset.page==="more")));
  $("topbar").style.display=page==="home"?"flex":"none";window.scrollTo(0,0);renderPage(page);}
-function renderNav(){$("bottomNav").innerHTML=NAV.map(n=>'<button class="nav-btn'+(n.id===currentPage?" on":"")+'" data-page="'+n.id+'"><span class="nic">'+icon(n.icon)+'</span>'+t(n.key)+'</button>').join("");
+function renderNav(){const navItems=ramadanOver()?NAV.map(n=>n.id==="calendar"?{id:"hijri",icon:"moon",key:"hijriTile"}:n):NAV;$("bottomNav").innerHTML=navItems.map(n=>'<button class="nav-btn'+(n.id===currentPage?" on":"")+'" data-page="'+n.id+'"><span class="nic">'+icon(n.icon)+'</span>'+t(n.key)+'</button>').join("");
  document.querySelectorAll(".nav-btn").forEach(b=>b.onclick=()=>go(b.dataset.page));
  document.querySelectorAll("[data-back]").forEach(b=>{b.innerHTML=icon("chev");b.onclick=()=>go("home");});}
 function tileHTML(f){const pk=TILE_PHOTOS[f.id];return '<button class="tile" data-go="'+f.id+'">'+(pk?'<span class="thumb" style="display:block">'+photoImg(pk,400)+'</span>':"")+'<span class="circ" style="background:'+f.color+'">'+icon(f.icon)+'</span><div class="nm">'+t(f.key)+'</div></button>';}
@@ -1439,23 +1445,23 @@ function renderHome(){
  const activeSI=row?(now<atTime(row.date,row.sehar)?"sehar":now<atTime(row.date,row.iftar)?"iftar":""):"";
  $("siGrid").innerHTML=siCardsHTML(disp,activeSI);
  $("fastDuration").innerHTML='<span class="dur-pill">'+icon("clock")+"<span>"+t("fastingDuration")+': <b class="num">'+fastDurationStr(disp)+"</b></span></span>";
- $("primaryTiles").innerHTML=PRIMARY_TILES.map(primaryTileHTML).join("");bindTiles($("primaryTiles"));
+ $("primaryTiles").innerHTML=(ramadanOver()?PRIMARY_TILES.map(f=>f.id==="calendar"?{id:"hijri",icon:"moon",key:"hijriTile",sub:"calSub",tint:"#E3F2E4",fg:"#1E7B4F"}:f):PRIMARY_TILES).map(primaryTileHTML).join("");bindTiles($("primaryTiles"));
  $("guideCta").innerHTML='<span class="gc-ic">'+icon("sparkle")+'</span><span><span class="gc-nm" style="display:block">'+t("guideTile")+'</span><span class="gc-ds">'+t("guideSub")+'</span></span><span class="gc-chev">'+icon("chev")+"</span>";
  $("guideCta").onclick=()=>go("guide");
  $("featTitle").textContent=t("moreFeatures");
- $("featureTiles").innerHTML=FEATURES.filter(f=>!PRIMARY_TILES.some(p=>p.id===f.id)).map(tileHTML).join("");bindTiles($("featureTiles"));
+ $("featureTiles").innerHTML=FEATURES.filter(f=>!PRIMARY_TILES.some(p=>p.id===f.id)&&!(ramadanOver()&&(f.id==="tracker"||f.id==="calendar"))).map(tileHTML).join("");bindTiles($("featureTiles"));
  const gal=["kaaba","madinah","zayedSunset","makkahTower","mosqueDomes","quranPages","zayedWhite","mosqueAerial"];
  $("gallery").innerHTML=gal.map(k=>'<button class="g-card" data-photo-key="'+k+'" aria-label="'+photoCap(k)+'">'+photoImg(k,500)+'<span class="gcap">'+photoCap(k)+'</span></button>').join("");
  $("gallery").querySelectorAll("[data-photo-key]").forEach(b=>b.onclick=()=>openLightbox(b.dataset.photoKey));
  renderAshra();renderDaily();
  $("liveStatus").innerHTML='<span class="live-chip'+(liveOk?"":" off")+'"><span class="dot"></span>'+(liveOk?t("liveUpdated"):t("offlineData"))+"</span>";
  $("approxNote").textContent=t("approxNote");
- $("homeFooter").innerHTML=t("footerDed")+" <b>نور احمد</b><br>"+t("footerDua");
+ $("homeFooter").innerHTML='<span class="ded">'+t("footerDed")+" <b>نور احمد</b></span><span class=\"fdua\">"+t("footerDua")+"</span>";
  tick();syncNativeAzan();
 }
 function currentAshra(){const row=todayRow();let idx=0;
  if(row)idx=row.day<=10?0:row.day<=20?1:2;
- else{const now=new Date();if(now>atTime(RAMADAN_SCHEDULE[29].date,"23:59"))idx=2;}
+ else{const now=new Date();const last=RAMADAN_SCHEDULE[RAMADAN_SCHEDULE.length-1];if(last&&now>atTime(last.date,"23:59"))idx=2;}
  return idx;}
 function renderAshra(){const a=ASHRA_DUAS[currentAshra()];
  $("ashraCard").innerHTML='<h2>'+icon("sparkle")+(lang==="ur"?a.ur:a.en)+'</h2><div class="arabic" lang="ar" dir="rtl">'+a.ar+'</div><p class="muted" style="text-align:center">'+(lang==="ur"?a.urdu:a.eng)+'</p>'
@@ -1563,7 +1569,7 @@ function renderPrayer(){
   +'<span class="tm">'+p.time+'</span>'
   +'<button class="bell'+(bells[p.id]?" on":"")+'" data-bell="'+p.id+'" aria-label="'+t(bells[p.id]?"alarmOn":"alarmOff")+'">'+icon(bells[p.id]?"bell":"bellOff")+"</button></div>";}).join("");
  $("prayerList").querySelectorAll("[data-bell]").forEach(b=>b.onclick=()=>{bells[b.dataset.bell]=!bells[b.dataset.bell];store.set("bells",bells);syncNativeAzan();renderPrayer();});
- $("prayerSI").innerHTML=siCardsHTML(row,"");
+ $("prayerSI").innerHTML=ramadanOver()?"":siCardsHTML(row,"");
 }
 /* ================= QURAN ================= */
 function renderQuran(){
@@ -1648,7 +1654,7 @@ function renderDuas(){
   $("duaCats").style.display="block";$("duaChips").style.display="none";
   const special=[{id:"azkar",nm:t("azkar"),icon:"beads",cat:"maghfirat"},{id:"daily",nm:t("dailyDua"),icon:"sun",cat:"shukr"},{id:"hisnul",nm:t("hisnul"),icon:"shield",cat:"hifazat"},{id:"fav",nm:t("favorites"),icon:"heart",cat:"fav"}];
   $("duaCats").innerHTML='<div class="cat-grid">'
-   +DUA_CATEGORIES.filter(c=>c.id!=="all").map(c=>{const n=DUAS.filter(d=>d.cat===c.id).length;
+   +DUA_CATEGORIES.filter(c=>c.id!=="all"&&!(ramadanOver()&&["sehar","iftar","qadr"].includes(c.id))).map(c=>{const n=DUAS.filter(d=>d.cat===c.id).length;
      return '<button class="cat-card" data-cat="'+c.id+'"><span class="circ">'+icon(CAT_ICONS[c.id]||"star")+'</span><div class="nm">'+(lang==="ur"?c.ur:c.en)+'</div><div class="ct"><span class="num">'+n+"</span> "+t("duasCount")+"</div></button>";}).join("")
    +special.map(s=>'<button class="cat-card" data-cat="'+s.cat+'"><span class="circ">'+icon(s.icon)+'</span><div class="nm">'+s.nm+'</div><div class="ct">'+t("duasCount")+"</div></button>").join("")
    +"</div>";
@@ -1658,10 +1664,10 @@ function renderDuas(){
   bindDuaCards($("duaList"),[daily]);
  }else{
   $("duaCats").style.display="none";$("duaChips").style.display="flex";
-  const cats=DUA_CATEGORIES.concat([{id:"fav",ur:t("favorites"),en:"Favorites"}]);
+  const cats=DUA_CATEGORIES.filter(c=>!(ramadanOver()&&["sehar","iftar","qadr"].includes(c.id))).concat([{id:"fav",ur:t("favorites"),en:"Favorites"}]);
   $("duaChips").innerHTML=cats.map(c=>'<button class="chip-btn'+(duaCat===c.id?" on":"")+'" data-cat="'+c.id+'">'+(lang==="ur"?c.ur:c.en)+"</button>").join("");
   $("duaChips").querySelectorAll("[data-cat]").forEach(b=>b.onclick=()=>{duaCat=b.dataset.cat;renderDuas();});
-  let list=DUAS.filter(d=>(duaCat==="all"||(duaCat==="fav"?isFav(d):d.cat===duaCat)));
+  let list=DUAS.filter(d=>(duaCat==="all"||(duaCat==="fav"?isFav(d):d.cat===duaCat))&&!(ramadanOver()&&["sehar","iftar","qadr"].includes(d.cat)));
   if(q)list=list.filter(d=>(d.ur+" "+d.en+" "+d.ar+" "+d.urdu+" "+d.eng+" "+(d.kw||"")).toLowerCase().includes(q));
   $("duaList").innerHTML=list.length?list.map((d,i)=>duaCardHTML(d,i)).join(""):'<p class="muted" style="margin-top:16px">'+t("noDua")+"</p>";
   bindDuaCards($("duaList"),list);
@@ -1804,19 +1810,13 @@ function renderSettings(){
  +row("bell",t("azan"),t("azanSub"),'<button class="switch'+(azanOn?" on":"")+'" id="swAzan" aria-label="'+t("azan")+'"></button>')
  +'<div class="set-row"><span class="pic">'+icon("play")+'</span><div class="info"><div class="nm">'+t("azanTest")+'</div><div class="ds">'+t("azanNote")+'</div></div><button class="btn primary" id="testAzanBtn">'+icon("play")+t("azanTest")+"</button></div>"
  +nativeAzanRow()
- +'<div class="set-block"><div class="nm">'+icon("sparkle")+t("aiSettings")+'</div><div class="ds">'+t("aiSettingsSub")+'</div>'
- +'<label>'+t("aiEndpoint")+'</label><input class="set-input" id="aiEndpointIn" type="url" dir="ltr" placeholder="https://api.openai.com/v1" value="'+esc(store.get("aiEndpoint","")||"")+'">'
- +'<label>'+t("aiKey")+'</label><input class="set-input" id="aiKeyIn" type="password" dir="ltr" autocomplete="off" placeholder="sk-…" value="'+esc(store.get("aiKey","")||"")+'">'
- +'<label>'+t("aiModel")+'</label><input class="set-input" id="aiModelIn" type="text" dir="ltr" placeholder="gpt-4o-mini" value="'+esc(store.get("aiModel","")||"")+'">'
- +'<button class="big-btn gold-btn" id="aiSaveBtn">'+t("aiSave")+"</button></div>"
  +row("sparkle",t("eidPreview"),t("eidPreviewSub"),'<button class="switch'+(eidPreviewOn()?" on":"")+'" id="swEidPreview" aria-label="'+t("eidPreview")+'"></button>')
  +row("pin",t("location"),t("locationSub"),"")
  +row("sparkle",t("appVersion"),"Noor E Ramadan v"+APP_VERSION,"");
- $("settingsFooter").innerHTML=t("footerDed")+" <b>نور احمد</b><br>"+t("footerDua");
- $("aiSaveBtn").onclick=()=>{store.set("aiEndpoint",$("aiEndpointIn").value.trim());store.set("aiKey",$("aiKeyIn").value.trim());store.set("aiModel",$("aiModelIn").value.trim());toast(t("aiSaved"));};
+ $("settingsFooter").innerHTML='<span class="ded">'+t("footerDed")+" <b>نور احمد</b></span><span class=\"fdua\">"+t("footerDua")+"</span>";
  $("swTheme").onclick=()=>{theme=theme==="dark"?"light":"dark";store.set("theme",theme);applyTheme();renderSettings();};
  $("swLang").onclick=toggleLang;
- const sep=$("swEidPreview");if(sep)sep.onclick=()=>{store.set("eidPreview",!eidPreviewOn());applyEidTheme();renderSettings();};
+ const sep=$("swEidPreview");if(sep)sep.onclick=()=>{store.set("eidPreview",!eidPreviewOn());applyEidTheme();renderNav();renderSettings();};
  $("swAzan").onclick=()=>{azanOn=!azanOn;store.set("azan",azanOn);if(!azanOn)stopAzan();syncNativeAzan();renderSettings();};
  const eb=$("exactBtn");if(eb)eb.onclick=()=>{const na=nativeAzan();if(na)na.openExactAlarmSettings();};
  const nb=$("notifBtn");if(nb)nb.onclick=()=>{const na=nativeAzan();if(na)na.requestNotificationPermission();setTimeout(renderSettings,1200);};
@@ -1829,13 +1829,13 @@ function renderSettings(){
 }
 function renderMore(){
  $("moreTitle").textContent=t("more");
- const items=FEATURES.concat([{id:"settings",icon:"gear",key:"settingsTile",color:"linear-gradient(145deg,#8A7A5F,#5F5138)"}]);
+ const items=FEATURES.filter(f=>!(ramadanOver()&&(f.id==="tracker"||f.id==="calendar"))).concat([{id:"settings",icon:"gear",key:"settingsTile",color:"linear-gradient(145deg,#8A7A5F,#5F5138)"}]);
  $("moreTiles").innerHTML=items.map(tileHTML).join("");bindTiles($("moreTiles"));
- $("moreFooter").innerHTML=t("footerDed")+" <b>نور احمد</b><br>"+t("footerDua");
+ $("moreFooter").innerHTML='<span class="ded">'+t("footerDed")+" <b>نور احمد</b></span><span class=\"fdua\">"+t("footerDua")+"</span>";
 }
 function renderPage(page){
  if(page==="home")renderHome();
- else if(page==="calendar")renderCalendar();
+ else if(page==="calendar"){if(ramadanOver()){go("hijri");return;}renderCalendar();}
  else if(page==="quran")renderQuran();
  else if(page==="dua")renderDuas();
  else if(page==="more")renderMore();
@@ -1843,7 +1843,7 @@ function renderPage(page){
  else if(page==="tasbeeh")renderTasbeeh();
  else if(page==="qibla")renderQibla();
  else if(page==="names")renderNames();
- else if(page==="tracker")renderTracker();
+ else if(page==="tracker"){if(ramadanOver()){go("home");return;}renderTracker();}
  else if(page==="hadith")renderHadithBooks();
  else if(page==="guide")renderGuide();
  else if(page==="hijri")renderHijri();
@@ -1912,7 +1912,19 @@ function eidInfoFromHijri(h){if(!h)return null;
  if(h.month===12&&h.day>=10&&h.day<=12)return{type:"adha",day:h.day-9};
  return null;}
 function eidPreviewOn(){return store.get("eidPreview",false)===true;}
-function applyEidTheme(){const info=eidPreviewOn()?{type:"fitr",day:1,preview:true}:eidInfoFromHijri(currentHijri());
+/* v1.8: Ramadan features show only in season (Rajab, Shaban, Ramadan).
+   From Eid (1 Shawwal) and after — Shawwal..Dhul-Hijjah and Muharram..Jumada al-Akhirah —
+   Sehar/Iftar, fasting tracker/times, Ramadan countdown/calendar and Ashra dua stay hidden
+   until next Rajab, when the next Ramadan countdown season begins. Eid preview simulates this. */
+function ramadanOver(){if(eidPreviewOn())return true;
+ const h=currentHijri();
+ if(h&&h.month)return !(h.month===7||h.month===8||h.month===9);
+ const last=RAMADAN_SCHEDULE[RAMADAN_SCHEDULE.length-1],first=RAMADAN_SCHEDULE[0],now=new Date();
+ if(last&&now>atTime(last.date,"23:59"))return true;
+ if(first&&now<new Date(atTime(first.date,first.sehar).getTime()-75*864e5))return true;
+ return false;}
+function applySeason(){document.body.classList.toggle("ramadan-over",ramadanOver());}
+function applyEidTheme(){applySeason();const info=eidPreviewOn()?{type:"fitr",day:1,preview:true}:eidInfoFromHijri(currentHijri());
  document.body.classList.toggle("eid",!!info);
  const b=$("eidBanner");if(!b)return info;
  if(info){b.className="eid-banner show";
@@ -2273,11 +2285,11 @@ function drawHadithChapter(){
 /* Remote config — GitHub Pages hosting (usmandhddi/noor-e-ramadan); app still works fully offline if unreachable.
    UPDATE_CHECK_URL: JSON like {"versionCode":7,"version":"1.6","apkUrl":"https://…/Noor-E-Ramadan.apk","notesUr":"…","notesEn":"…"}
    CALENDAR_JSON_URL: JSON array (or {"schedule":[…]}) of {"day":1,"date":"2027-02-18","sehar":"05:33","iftar":"18:08"} — overrides embedded calendar, cached on device. */
-const APP_VERSION="1.7",APP_VERSION_CODE=8;
+const APP_VERSION="1.8",APP_VERSION_CODE=9;
 const UPDATE_CHECK_URL="https://usmandhddi.github.io/noor-e-ramadan/update.json";
 const CALENDAR_JSON_URL="https://usmandhddi.github.io/noor-e-ramadan/calendar.json";
-Object.assign(I18N.ur,{guideTile:"اسلامی رہنما",guideSub:"اپنے اسلامی سوالات پوچھیں",guideDesc:"روزہ، نماز، زکوٰۃ، تراویح اور رمضان کے بارے میں سوال پوچھیں — جواب قرآن و حدیث کے حوالے کے ساتھ ملے گا۔",guideModeKb:"آف لائن علمی ذخیرہ",guideModeAi:"AI منسلک ہے",guidePh:"اپنا سوال لکھیں…",guideWelcome:"السلام علیکم! میں آپ کا اسلامی رہنما ہوں۔ روزہ، نماز، زکوٰۃ، تراویح، سحری و افطار یا رمضان کے کسی بھی مسئلے پر سوال پوچھیں، یا نیچے دیے گئے سوالات میں سے کوئی منتخب کریں۔",guideDisclaimer:"یہ رہنمائی عام معلومات کے لیے ہے۔ فتویٰ اور ذاتی مسائل میں مستند مفتی سے ضرور تصدیق کریں۔",guideNoAnswer:"معذرت، اس سوال کا جواب میرے آف لائن ذخیرے میں نہیں ملا۔ سوال کو سادہ الفاظ میں دوبارہ لکھیں، مثلاً: «روزہ کن چیزوں سے ٹوٹتا ہے؟» یا «زکوٰۃ کا نصاب کیا ہے؟»۔ فتویٰ کے مسائل میں مستند مفتی سے رجوع کریں۔",guideAiFail:"AI سے رابطہ نہیں ہو سکا، اس لیے آف لائن ذخیرے سے جواب دیا جا رہا ہے۔",updateTitle:"نئی اپڈیٹ دستیاب ہے",updateBtn:"اپڈیٹ ڈاؤن لوڈ کریں",updateLater:"بعد میں",aiSettings:"اسلامی رہنما AI (اختیاری)",aiSettingsSub:"اگر آپ کے پاس OpenAI-compatible API ہے تو یہاں endpoint اور key درج کریں، رہنما اسی سے جواب دے گا۔ خالی چھوڑیں تو آف لائن علمی ذخیرہ استعمال ہوگا۔ Key صرف اسی فون میں محفوظ رہتی ہے۔",aiEndpoint:"API Endpoint (مثلاً https://api.openai.com/v1)",aiKey:"API Key",aiModel:"Model (مثلاً gpt-4o-mini)",aiSave:"محفوظ کریں",aiSaved:"AI ترتیبات محفوظ ہو گئیں",appVersion:"ایپ ورژن"});
-Object.assign(I18N.en,{guideTile:"Islamic Guide",guideSub:"Ask your Islamic questions",guideDesc:"Ask about fasting, prayer, zakat, tarawih and Ramadan — answers come with Quran and hadith references.",guideModeKb:"Offline knowledge base",guideModeAi:"AI connected",guidePh:"Type your question…",guideWelcome:"Assalamu alaikum! I am your Islamic Guide. Ask me about fasting, prayer, zakat, tarawih, sehar and iftar, or any Ramadan matter — or pick one of the suggested questions below.",guideDisclaimer:"This guidance is general information. For fatwa and personal matters, please confirm with a qualified mufti.",guideNoAnswer:"Sorry, I could not find this in my offline knowledge base. Please rephrase simply, e.g. \"What breaks the fast?\" or \"What is the zakat nisab?\". For fatwa matters, consult a qualified mufti.",guideAiFail:"Could not reach the AI, so here is an answer from the offline knowledge base.",updateTitle:"A new update is available",updateBtn:"Download update",updateLater:"Later",aiSettings:"Islamic Guide AI (optional)",aiSettingsSub:"If you have an OpenAI-compatible API, enter its endpoint and key here and the Guide will answer through it. Leave empty to use the offline knowledge base. The key stays only on this phone.",aiEndpoint:"API Endpoint (e.g. https://api.openai.com/v1)",aiKey:"API Key",aiModel:"Model (e.g. gpt-4o-mini)",aiSave:"Save",aiSaved:"AI settings saved",appVersion:"App version"});
+Object.assign(I18N.ur,{guideTile:"اسلامی رہنما",guideSub:"اپنے اسلامی سوالات پوچھیں",guideDesc:"روزہ، نماز، زکوٰۃ، تراویح اور رمضان کے بارے میں سوال پوچھیں — جواب قرآن و حدیث کے حوالے کے ساتھ ملے گا۔",guideModeKb:"آف لائن علمی ذخیرہ",guidePh:"اپنا سوال لکھیں…",guideWelcome:"السلام علیکم! میں آپ کا اسلامی رہنما ہوں۔ روزہ، نماز، زکوٰۃ، تراویح، سحری و افطار یا رمضان کے کسی بھی مسئلے پر سوال پوچھیں، یا نیچے دیے گئے سوالات میں سے کوئی منتخب کریں۔",guideDisclaimer:"یہ رہنمائی عام معلومات کے لیے ہے۔ فتویٰ اور ذاتی مسائل میں مستند مفتی سے ضرور تصدیق کریں۔",guideNoAnswer:"معذرت، اس سوال کا جواب میرے آف لائن ذخیرے میں نہیں ملا۔ سوال کو سادہ الفاظ میں دوبارہ لکھیں، مثلاً: «روزہ کن چیزوں سے ٹوٹتا ہے؟» یا «زکوٰۃ کا نصاب کیا ہے؟»۔ فتویٰ کے مسائل میں مستند مفتی سے رجوع کریں۔",updateTitle:"نئی اپڈیٹ دستیاب ہے",updateBtn:"اپڈیٹ ڈاؤن لوڈ کریں",updateLater:"بعد میں",appVersion:"ایپ ورژن"});
+Object.assign(I18N.en,{guideTile:"Islamic Guide",guideSub:"Ask your Islamic questions",guideDesc:"Ask about fasting, prayer, zakat, tarawih and Ramadan — answers come with Quran and hadith references.",guideModeKb:"Offline knowledge base",guidePh:"Type your question…",guideWelcome:"Assalamu alaikum! I am your Islamic Guide. Ask me about fasting, prayer, zakat, tarawih, sehar and iftar, or any Ramadan matter — or pick one of the suggested questions below.",guideDisclaimer:"This guidance is general information. For fatwa and personal matters, please confirm with a qualified mufti.",guideNoAnswer:"Sorry, I could not find this in my offline knowledge base. Please rephrase simply, e.g. \"What breaks the fast?\" or \"What is the zakat nisab?\". For fatwa matters, consult a qualified mufti.",updateTitle:"A new update is available",updateBtn:"Download update",updateLater:"Later",appVersion:"App version"});
 const GUIDE_CHIPS=[
  {ur:"روزہ کن چیزوں سے ٹوٹتا ہے؟",en:"What breaks the fast?"},
  {ur:"زکوٰۃ کا نصاب اور حساب کیا ہے؟",en:"What is the zakat nisab and rate?"},
@@ -2376,12 +2388,11 @@ function kbAnswer(q){
    else{const words=nk.split(" ").filter(w=>w.length>2);const hit=words.filter(w=>nq.includes(w)).length;if(words.length>1&&hit===words.length)score+=nk.length;}}
   if(score>bestScore){bestScore=score;best=item;}}
  if(!best||bestScore<4)return null;
- return {text:lang==="ur"?best[1]:best[2],ref:best[3]};
+ return {text:(lang==="ur"||/[\u0600-\u06FF]/.test(q))?best[1]:best[2],ref:best[3]};
 }
 let guideMsgs=store.get("guideMsgs",[]);
 if(!Array.isArray(guideMsgs))guideMsgs=[];
 let guideBusy=false;
-function aiCfg(){return {endpoint:(store.get("aiEndpoint","")||"").trim(),key:(store.get("aiKey","")||"").trim(),model:(store.get("aiModel","")||"").trim()};}
 function guideMsgHTML(m,i){
  const acts=m.role==="bot"?'<div class="msg-acts"><button data-gcopy="'+i+'">'+icon("copy")+t("copy")+'</button><button data-gshare="'+i+'">'+icon("share")+t("share")+'</button></div>':"";
  const ref=m.ref?'<span class="msg-ref">'+esc(m.ref)+'</span>':"";
@@ -2396,23 +2407,6 @@ function drawGuideMsgs(){
  const last=box.lastElementChild;if(last)last.scrollIntoView({behavior:"smooth",block:"end"});
 }
 function pushGuideMsg(role,text,ref){guideMsgs.push({role:role,text:text,ref:ref||""});if(guideMsgs.length>60)guideMsgs=guideMsgs.slice(-60);store.set("guideMsgs",guideMsgs);drawGuideMsgs();}
-async function askAI(q){
- const cfg=aiCfg();if(!cfg.endpoint||!cfg.key)return null;
- let url=cfg.endpoint.replace(/\/+$/,"");
- if(!/\/chat\/completions$/.test(url))url+="/chat/completions";
- const ctrl=new AbortController();const timer=setTimeout(()=>ctrl.abort(),30000);
- try{
-  const hist=guideMsgs.slice(-8).map(m=>({role:m.role==="me"?"user":"assistant",content:m.text}));
-  const r=await fetch(url,{method:"POST",signal:ctrl.signal,headers:{"Content-Type":"application/json","Authorization":"Bearer "+cfg.key},
-   body:JSON.stringify({model:cfg.model||"gpt-4o-mini",temperature:0.4,messages:[
-    {role:"system",content:"You are 'Islamic Guide' in the Noor E Ramadan app for Bahawalnagar, Pakistan. Answer Islamic questions (Ramadan, fasting, prayer, zakat, duas) concisely and kindly, in the same language and script as the user (Urdu script for Urdu, Roman Urdu for Roman Urdu, English for English). Cite Quran/hadith references where relevant. Note differences of scholarly opinion where they exist. For fatwa or personal rulings, advise confirming with a qualified mufti. Never invent references."}
-   ].concat(hist).concat([{role:"user",content:q}])})});
-  if(!r.ok)throw new Error(r.status);
-  const j=await r.json();
-  const txt=j&&j.choices&&j.choices[0]&&j.choices[0].message&&j.choices[0].message.content;
-  return txt?String(txt).trim():null;
- }finally{clearTimeout(timer);}
-}
 async function sendGuideQuestion(q){
  q=String(q||"").trim();if(!q||guideBusy)return;
  guideBusy=true;$("guideSend").disabled=true;
@@ -2422,12 +2416,9 @@ async function sendGuideQuestion(q){
  ty.innerHTML='<span class="msg-av">'+icon("sparkle")+'</span><div class="msg bot typing"><i></i><i></i><i></i></div>';
  box.appendChild(ty);ty.scrollIntoView({behavior:"smooth",block:"end"});
  const started=Date.now();
- let answer=null,ref="",aiFailed=false;
- const cfg=aiCfg();
- if(cfg.endpoint&&cfg.key){try{answer=await askAI(q);}catch(e){aiFailed=true;}}
- if(!answer){const kb=kbAnswer(q);if(kb){answer=kb.text;ref=kb.ref;}}
+ let answer=null,ref="";
+ const kb=kbAnswer(q);if(kb){answer=kb.text;ref=kb.ref;}
  if(!answer)answer=t("guideNoAnswer");
- if(aiFailed)answer=t("guideAiFail")+"\n\n"+answer;
  const wait=Math.max(0,650-(Date.now()-started));
  setTimeout(()=>{const el=$("guideTyping");if(el)el.remove();pushGuideMsg("bot",answer,ref);
   guideBusy=false;const sb=$("guideSend");if(sb)sb.disabled=false;},wait);
@@ -2436,10 +2427,9 @@ function renderGuide(){
  $("guideTitle").textContent=t("guideTile");
  $("guideHeroName").innerHTML=icon("sparkle")+"<span>"+t("guideTile")+"</span>";
  $("guideHeroDesc").textContent=t("guideDesc");
- const cfg=aiCfg();
- $("guideMode").textContent=(cfg.endpoint&&cfg.key)?t("guideModeAi"):t("guideModeKb");
- $("guideChips").innerHTML=GUIDE_CHIPS.map((c,i)=>'<button class="chat-chip" data-chip="'+i+'">'+esc(lang==="ur"?c.ur:c.en)+'</button>').join("");
- $("guideChips").querySelectorAll("[data-chip]").forEach(b=>b.onclick=()=>sendGuideQuestion(lang==="ur"?GUIDE_CHIPS[+b.dataset.chip].ur:GUIDE_CHIPS[+b.dataset.chip].en));
+ $("guideMode").textContent=t("guideModeKb");
+ $("guideChips").innerHTML=GUIDE_CHIPS.map((c,i)=>'<button class="chat-chip" data-chip="'+i+'" dir="rtl" lang="ur">'+esc(c.ur)+(lang==="ur"?"":'<span class="chip-en" dir="ltr">'+esc(c.en)+"</span>")+'</button>').join("");
+ $("guideChips").querySelectorAll("[data-chip]").forEach(b=>b.onclick=()=>sendGuideQuestion(GUIDE_CHIPS[+b.dataset.chip].ur));
  $("guideInput").placeholder=t("guidePh");
  $("guideSend").innerHTML=icon("send");
  $("guideDisclaimer").textContent=t("guideDisclaimer");
@@ -2513,7 +2503,7 @@ document.addEventListener("pointerdown",()=>{audioUnlocked=true;},{once:true});
 $("azanStop").textContent=t("azanStop");$("azanStop").onclick=stopAzan;
 $("lbClose").onclick=closeLightbox;$("lightbox").onclick=e=>{if(e.target.id==="lightbox")closeLightbox();};
 document.addEventListener("keydown",e=>{if(e.key==="Escape"){closeLightbox();closeSheet();}});
-remoteForce=store.get("remoteForce",false)===true;applyRemoteCalendar(store.get("remoteCalendar",null));applyCachedOnlineRamadan();applyEidTheme();
+remoteForce=store.get("remoteForce",false)===true;applyRemoteCalendar(store.get("remoteCalendar",null));applyCachedOnlineRamadan();applyEidTheme();applySeason();
 applyTheme();applyLang();renderNav();renderPhotoHeads();go("home");fetchLiveTimes();fetchRemoteCalendar();checkForUpdate();
 setInterval(tick,1000);
 </script>
