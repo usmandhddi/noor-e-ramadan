@@ -259,15 +259,17 @@ main{padding:0 16px calc(96px + env(safe-area-inset-bottom))}
 [data-theme="dark"] .name-card .ar{color:var(--gold)}
 .name-card .en{font-family:var(--font-lat);font-weight:700;font-size:14px}
 .name-card .mn{font-size:13px;color:var(--text2);line-height:1.9}
-.set-row{display:flex;align-items:center;gap:12px;background:var(--card);border-radius:var(--r-md);box-shadow:var(--shadow);padding:14px 16px;margin-top:10px;min-height:68px;width:100%;text-align:start}
-.set-row .pic{width:44px;height:44px;border-radius:50%;background:var(--gold-soft);color:var(--gold-deep);display:grid;place-items:center}
-.set-row .info{flex:1}.set-row .nm{font-weight:700;font-size:16px;line-height:1.7}
-.set-row .ds{font-size:13px;color:var(--text2)}
-.switch{width:56px;height:44px;border-radius:999px;background:var(--border);position:relative;flex:none;transition:background .2s}
+.set-row{display:flex;align-items:center;gap:12px;background:var(--card);border-radius:var(--r-md);box-shadow:var(--shadow);padding:12px 14px;margin-top:10px;min-height:72px;width:100%;text-align:start;box-sizing:border-box}
+.set-row .pic{width:44px;height:44px;flex:none;border-radius:50%;background:var(--gold-soft);color:var(--gold-deep);display:grid;place-items:center}
+.set-row .info{flex:1;min-width:0}.set-row .nm{font-weight:700;font-size:16px;line-height:1.6}
+.set-row .ds{font-size:13px;color:var(--text2);line-height:1.7;margin-top:1px}
+.set-row>.btn,.set-row>.lang-pill{flex:none;min-height:44px;padding:0 16px;font-size:14.5px;white-space:nowrap;align-self:center}
+.set-row>.lang-pill{min-width:64px;text-align:center}
+.switch{width:54px;height:32px;flex:none;align-self:center;border-radius:999px;background:var(--border);position:relative;flex:none;transition:background .2s}
 .switch::after{content:"";position:absolute;top:3px;inset-inline-start:3px;width:26px;height:26px;border-radius:50%;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.25);transition:transform .2s var(--spring)}
 .switch.on{background:var(--green)}
-.switch.on::after{transform:translateX(-24px)}
-[dir="ltr"] .switch.on::after{transform:translateX(24px)}
+.switch.on::after{transform:translateX(-22px)}
+[dir="ltr"] .switch.on::after{transform:translateX(22px)}
 .footer{text-align:center;margin:28px 0 6px;color:var(--text);font-size:16.5px;font-weight:700;line-height:2.1}
 .footer .ded{display:block;font-size:19px;font-weight:900;color:var(--text);letter-spacing:.1px}
 .footer b{color:var(--gold-deep);font-weight:900;font-size:21px}
@@ -718,22 +720,33 @@ body.eid #shell{background:linear-gradient(180deg,#FFEFC2,#FFF6DE 340px)}
 body.eid .topbar h1{color:#7A3B8F}
 body.eid .hero{outline:3px solid rgba(242,194,48,.75);outline-offset:-3px}
 body.eid .bottom-nav{background:color-mix(in srgb,#FFF3D6 88%,transparent)}
-.mushaf-page{background:#FFF9EA;border:3px double #B8860B;border-radius:18px;padding:22px 18px;margin-top:14px;box-shadow:0 6px 24px rgba(120,90,0,.18);color:#2B2110}
+.mushaf-page{background:#FFF9EA;border:3px double #B8860B;border-radius:18px;padding:20px 18px;margin-top:14px;box-shadow:0 6px 24px rgba(120,90,0,.18);color:#2B2110}
 [data-theme="dark"] .mushaf-page{background:#241E12;color:#F3E9D2;border-color:#C9A227}
-.mushaf-head{text-align:center;border:2px solid #B8860B;border-radius:14px;padding:12px 10px;background:linear-gradient(180deg,rgba(184,134,11,.14),rgba(184,134,11,.04));margin-bottom:16px}
+.mushaf-head{text-align:center;border:2px solid #B8860B;border-radius:14px;padding:12px 10px;background:linear-gradient(180deg,rgba(184,134,11,.14),rgba(184,134,11,.04));margin-bottom:14px}
 .mushaf-surah-name{font-family:var(--font-ar);font-size:28px;font-weight:800;margin:0 10px}
 .mushaf-orn{color:#B8860B;font-size:22px}
 .mushaf-surah-sub{font-size:13px;opacity:.75;margin-top:4px}
-.mushaf-bismillah{font-family:var(--font-ar);text-align:center;font-size:30px;line-height:2;margin:6px 0 14px}
-.mushaf-ayah{padding:12px 8px;border-bottom:1px solid rgba(184,134,11,.28);border-radius:10px;cursor:pointer}
-.mushaf-ayah.hl{background:#D8F3DC;color:#123B24}
+.mushaf-bismillah{font-family:var(--font-ar);text-align:center;font-size:30px;line-height:2;margin:2px 0 8px}
+.mushaf-lines{font-family:var(--font-ar);text-align:justify;text-justify:inter-word;line-height:2.45;word-spacing:.06em}
+.mushaf-ayah{display:inline;cursor:pointer;border-radius:6px;padding:0 1px}
+.mushaf-ayah.hl{background:#CDEBD3;color:#123B24}
 [data-theme="dark"] .mushaf-ayah.hl{background:#1E4D33;color:#EAF7EE}
-.mushaf-ar{font-family:var(--font-ar);text-align:right;line-height:2.3}
-.mushaf-ano{color:#B8860B;font-size:.62em;white-space:nowrap}
-.mushaf-tr{font-size:16px;line-height:2.1;margin-top:6px;opacity:.92}
-.mushaf-foot{text-align:center;font-size:12px;opacity:.7;margin-top:16px}
+.mushaf-ano{color:#B8860B;font-size:.6em;white-space:nowrap;vertical-align:middle}
+.mushaf-trhead{display:flex;align-items:center;gap:10px;margin:18px 0 8px;color:#8A6408;font-weight:800;font-size:15px}
+.mushaf-trhead::before,.mushaf-trhead::after{content:"";flex:1;border-top:1.5px solid rgba(184,134,11,.45)}
+.mushaf-tr{font-size:16.5px;line-height:2.15}
+.mushaf-tr .trline{margin:0 0 8px}
+.mushaf-tr .trno{color:#B8860B;font-weight:800;font-family:var(--font-lat);font-size:13.5px}
+.mushaf-foot{text-align:center;font-size:12px;opacity:.7;margin-top:14px}
 .mushaf-nav{display:flex;gap:8px;align-items:center;margin-top:12px}
-.mushaf-nav select{flex:1;min-width:0;padding:12px;border-radius:12px;border:1px solid var(--border,#ccc);background:var(--card);color:var(--text);font-weight:700}
+.mushaf-nav select{flex:1;min-width:0;min-height:48px;padding:10px 12px;border-radius:12px;border:1px solid var(--border,#ccc);background:var(--card);color:var(--text);font-weight:700}
+.mushaf-nav .btn{flex:none;min-height:48px;padding:0 16px}
+.mushaf-pagenav{display:flex;gap:8px;align-items:center;justify-content:space-between;margin-top:12px}
+.mushaf-pagenav .btn{flex:1;min-height:48px;padding:0 10px}
+.mushaf-pageno{flex:none;font-weight:800;font-family:var(--font-lat);font-size:14px;color:var(--text2);min-width:64px;text-align:center}
+.tr-toggle{display:flex;gap:0;background:var(--nested,#F1E7CE);border:1.5px solid var(--border);border-radius:999px;padding:3px;flex:none}
+.tr-toggle button{min-height:40px;padding:4px 18px;border-radius:999px;font-weight:800;font-size:14.5px;color:var(--text2)}
+.tr-toggle button.on{background:var(--gold-grad);color:#fff;box-shadow:var(--shadow)}
 </style>
 </head>
 <body>
@@ -1590,43 +1603,68 @@ function renderPrayer(){
  $("prayerSI").innerHTML=ramadanOver()?"":siCardsHTML(row,"");
 }
 /* ================= QURAN ================= */
-/* ---- v2.2 mushaf page reader: Arabic (Indo-Pak) above, translation
-   below every ayah, always together. Quran.com API v4 text_indopak +
-   Urdu translation 234 (Jalandhry) / English 20. Cache per surah. ---- */
+/* ---- v2.3 mushaf reader: simple flowing lines like a 15/16-line
+   printed Quran. Arabic ayat flow continuously with inline end
+   markers, paginated ~15 lines per page. Translation below the
+   Arabic block, Urdu (Jalandhry 234) by DEFAULT even in English UI,
+   English (Saheeh 20) via toggle in the reader. Quran.com API v4
+   text_indopak, both translations fetched together, cache per surah. ---- */
 let mushafSurah=store.get("mushafSurah",1);if(!(mushafSurah>=1&&mushafSurah<=114))mushafSurah=1;
+let mushafTrLang=store.get("mushafTrLang","ur");if(mushafTrLang!=="en")mushafTrLang="ur";
+let mushafPage=0;
 let mushafVerses=null,mushafLoading=false;
-function mushafStrip(x){return String(x||"").replace(/<[^>]+>/g,"");}
+function mushafStrip(x){return String(x||"").replace(/<sup[^>]*>.*?<\/sup>/g,"").replace(/<[^>]+>/g,"").replace(/\s+/g," ").trim();}
 async function loadMushaf(surah){
- const trId=lang==="en"?20:234;const cacheKey="mushaf_"+surah+"_"+trId;
+ const cacheKey="mushaf2_"+surah;
  const cached=store.get(cacheKey,null);
- if(cached&&cached.length)return cached;
- const url="https://api.quran.com/api/v4/verses/by_chapter/"+surah+"?language="+(lang==="en"?"en":"ur")+"&translations="+trId+"&fields=text_indopak&per_page=300";
+ if(cached&&cached.length&&cached[0].ur!==undefined)return cached;
+ const url="https://api.quran.com/api/v4/verses/by_chapter/"+surah+"?language=ur&translations=234,20&fields=text_indopak&per_page=300";
  const ctl=(typeof AbortController!=="undefined")?new AbortController():null;
  const timer=ctl?setTimeout(()=>ctl.abort(),20000):null;
  try{
   const r=await fetch(url,ctl?{signal:ctl.signal}:{});if(!r.ok)throw new Error("http "+r.status);
   const j=await r.json();
-  const verses=(j.verses||[]).map(v=>({id:v.id,n:v.verse_number,ar:v.text_indopak||"",tr:mushafStrip(v.translations&&v.translations[0]&&v.translations[0].text)}));
+  const verses=(j.verses||[]).map(v=>{const trs=v.translations||[];const byId=id=>{const f=trs.filter(x=>x.resource_id===id)[0];return f?mushafStrip(f.text):"";};
+   return{id:v.id,n:v.verse_number,ar:v.text_indopak||"",ur:byId(234),en:byId(20)};});
   if(!verses.length)throw new Error("empty");
   try{store.set(cacheKey,verses);}catch(e){}
   return verses;
  }finally{if(timer)clearTimeout(timer);}
 }
 function mushafFallback(surah){
- if(surah===1)return QURAN_SAMPLE[0].ayat.map((a,i)=>({id:i+1,n:i+1,ar:a[0],tr:a[1]}));
+ if(surah===1)return QURAN_SAMPLE[0].ayat.map((a,i)=>({id:i+1,n:i+1,ar:a[0],ur:a[1],en:""}));
  return null;
 }
-function mushafPageHTML(verses){
+/* Split verses into pages of about 15 printed lines: estimate lines
+   per ayah from Arabic length and current font size. */
+function mushafPages(verses){
+ const charsPerLine=Math.max(22,Math.round(1150/quranFont));
+ const pages=[];let cur=[],lines=0;
+ verses.forEach(v=>{
+  const est=Math.max(1,Math.ceil(String(v.ar).length/charsPerLine));
+  if(cur.length&&lines+est>15){pages.push(cur);cur=[];lines=0;}
+  cur.push(v);lines+=est;
+ });
+ if(cur.length)pages.push(cur);
+ return pages.length?pages:[[]];
+}
+function mushafPageHTML(pageVerses,totalVerses){
  const name=SURAHS[mushafSurah-1];
- const bismillah=(mushafSurah!==1&&mushafSurah!==9)?'<div class="mushaf-bismillah" lang="ar" dir="rtl">بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ</div>':"";
- return '<div class="mushaf-page"><div class="mushaf-head"><span class="mushaf-orn">۞</span><span class="mushaf-surah-name" dir="ltr">'+esc(name)+'</span><span class="mushaf-orn">۞</span><div class="mushaf-surah-sub">'+(lang==="ur"?"سورۃ نمبر ":"Surah ")+mushafSurah+" · "+verses.length+(lang==="ur"?" آیات":" ayahs")+'</div></div>'
+ const ur=mushafTrLang!=="en";
+ const bismillah=(mushafPage===0&&mushafSurah!==1&&mushafSurah!==9)?'<div class="mushaf-bismillah" lang="ar" dir="rtl">بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ</div>':"";
+ const arabic=pageVerses.map(v=>'<span class="mushaf-ayah" id="mushaf-ayat-'+(v.n-1)+'" data-global="'+v.id+'" role="button" tabindex="0">'+esc(v.ar)+' <span class="mushaf-ano">۝'+v.n+'</span></span>').join(" ");
+ const trLines=pageVerses.map(v=>'<p class="trline"><span class="trno">('+v.n+')</span> '+esc(ur?(v.ur||v.en):(v.en||v.ur))+'</p>').join("");
+ return '<div class="mushaf-page"><div class="mushaf-head"><span class="mushaf-orn">۞</span><span class="mushaf-surah-name" dir="ltr">'+esc(name)+'</span><span class="mushaf-orn">۞</span><div class="mushaf-surah-sub">'+(lang==="ur"?"سورۃ نمبر ":"Surah ")+mushafSurah+" · "+totalVerses+(lang==="ur"?" آیات":" ayahs")+'</div></div>'
   +bismillah
-  +verses.map((v,i)=>'<div class="mushaf-ayah" id="mushaf-ayat-'+i+'" data-global="'+v.id+'" role="button" tabindex="0"><div class="mushaf-ar" lang="ar" dir="rtl" style="font-size:'+quranFont+'px">'+esc(v.ar)+' <span class="mushaf-ano">۝'+v.n+'</span></div><div class="mushaf-tr" dir="'+(lang==="en"?"ltr":"rtl")+'">'+esc(v.tr)+'</div></div>').join("")
-  +'<div class="mushaf-foot">'+(lang==="ur"?"ترجمہ: فتح محمد جالندھری · ماخذ: Quran.com":"Translation: Saheeh International · Source: Quran.com")+'</div></div>';
+  +'<div class="mushaf-lines" lang="ar" dir="rtl" style="font-size:'+quranFont+'px">'+arabic+'</div>'
+  +'<div class="mushaf-trhead">'+(ur?"اردو ترجمہ":"English Translation")+'</div>'
+  +'<div class="mushaf-tr" dir="'+(ur?"rtl":"ltr")+'"'+(ur?' lang="ur"':"")+'>'+trLines+'</div>'
+  +'<div class="mushaf-foot">'+(ur?"ترجمہ: فتح محمد جالندھری · ماخذ: Quran.com":"Translation: Saheeh International · Source: Quran.com")+'</div></div>';
 }
 async function renderMushaf(){
  const box=$("quranRead");
- box.innerHTML='<div class="ctrl-row"><span class="lbl">'+t("fontSize")+'</span><div class="stepper"><button id="fsMinus" aria-label="-">−</button><span class="v">'+quranFont+'</span><button id="fsPlus" aria-label="+">+</button></div></div>'
+ box.innerHTML='<div class="ctrl-row"><span class="lbl">'+t("fontSize")+'</span><div class="stepper"><button id="fsMinus" aria-label="-">−</button><span class="v">'+quranFont+'</span><button id="fsPlus" aria-label="+">+</button></div>'
+  +'<span class="lbl">'+(lang==="ur"?"ترجمہ":"Translation")+'</span><div class="tr-toggle" role="group" aria-label="Translation language"><button id="trUr" class="'+(mushafTrLang!=="en"?"on":"")+'">اردو</button><button id="trEn" class="'+(mushafTrLang==="en"?"on":"")+'">English</button></div></div>'
   +'<div class="mushaf-nav"><button class="btn ghost" id="mushafPrev" '+(mushafSurah<=1?"disabled":"")+'>'+(lang==="ur"?"پچھلی سورۃ":"Prev")+'</button>'
   +'<select id="mushafSel" aria-label="Surah">'+SURAHS.map((n,i)=>'<option value="'+(i+1)+'"'+(i+1===mushafSurah?" selected":"")+'>'+(i+1)+". "+esc(n)+'</option>').join("")+'</select>'
   +'<button class="btn ghost" id="mushafNext" '+(mushafSurah>=114?"disabled":"")+'>'+(lang==="ur"?"اگلی سورۃ":"Next")+'</button></div>'
@@ -1637,9 +1675,11 @@ async function renderMushaf(){
   +'<p class="muted">'+t("tapAyat")+'</p><div id="mushafBody"><p class="muted">'+(lang==="ur"?"قرآن کا صفحہ لوڈ ہو رہا ہے…":"Loading Quran page…")+'</p></div>';
  $("fsMinus").onclick=()=>{quranFont=Math.max(24,quranFont-2);store.set("quranFont",quranFont);renderMushaf();};
  $("fsPlus").onclick=()=>{quranFont=Math.min(52,quranFont+2);store.set("quranFont",quranFont);renderMushaf();};
- $("mushafPrev").onclick=()=>{if(mushafSurah>1){mushafSurah--;store.set("mushafSurah",mushafSurah);renderMushaf();}};
- $("mushafNext").onclick=()=>{if(mushafSurah<114){mushafSurah++;store.set("mushafSurah",mushafSurah);renderMushaf();}};
- $("mushafSel").onchange=e=>{mushafSurah=+e.target.value;store.set("mushafSurah",mushafSurah);renderMushaf();};
+ $("trUr").onclick=()=>{if(mushafTrLang!=="ur"){mushafTrLang="ur";store.set("mushafTrLang","ur");renderMushaf();}};
+ $("trEn").onclick=()=>{if(mushafTrLang!=="en"){mushafTrLang="en";store.set("mushafTrLang","en");renderMushaf();}};
+ $("mushafPrev").onclick=()=>{if(mushafSurah>1){mushafSurah--;mushafPage=0;store.set("mushafSurah",mushafSurah);renderMushaf();}};
+ $("mushafNext").onclick=()=>{if(mushafSurah<114){mushafSurah++;mushafPage=0;store.set("mushafSurah",mushafSurah);renderMushaf();}};
+ $("mushafSel").onchange=e=>{mushafSurah=+e.target.value;mushafPage=0;store.set("mushafSurah",mushafSurah);renderMushaf();};
  $("reciterSel").onchange=e=>{reciter=e.target.value;store.set("reciter",reciter);stopRecitation();};
  $("stopReciteBtn").onclick=stopRecitation;
  const surahAtStart=mushafSurah;
@@ -1649,8 +1689,18 @@ async function renderMushaf(){
  const body=$("mushafBody");if(!body)return;
  if(!verses){body.innerHTML='<p class="muted">'+(lang==="ur"?"انٹرنیٹ نہیں ہے اور یہ سورۃ محفوظ نہیں۔ انٹرنیٹ آن کر کے دوبارہ کھولیں، پھر یہ صفحہ محفوظ ہو جائے گا۔":"No internet and this surah is not saved yet. Open it once with internet and the page will be saved.")+'</p>';return;}
  mushafVerses=verses;
- body.innerHTML=mushafPageHTML(verses);
- const playBtn=$("playAllBtn");if(playBtn)playBtn.onclick=()=>playAyatQueue(verses.map((v,i)=>({g:v.id,el:"mushaf-ayat-"+i})));
+ const pages=mushafPages(verses);
+ if(mushafPage>=pages.length)mushafPage=pages.length-1;
+ if(mushafPage<0)mushafPage=0;
+ const pageVerses=pages[mushafPage];
+ body.innerHTML=mushafPageHTML(pageVerses,verses.length)
+  +'<div class="mushaf-pagenav"><button class="btn ghost" id="pagePrev" '+(mushafPage<=0?"disabled":"")+'>'+(lang==="ur"?"◀ پچھلا صفحہ":"◀ Prev Page")+'</button>'
+  +'<span class="mushaf-pageno">'+(mushafPage+1)+" / "+pages.length+'</span>'
+  +'<button class="btn ghost" id="pageNext" '+(mushafPage>=pages.length-1?"disabled":"")+'>'+(lang==="ur"?"اگلا صفحہ ▶":"Next Page ▶")+'</button></div>';
+ const pp=$("pagePrev"),pn=$("pageNext");
+ if(pp)pp.onclick=()=>{if(mushafPage>0){mushafPage--;renderMushaf();window.scrollTo(0,0);}};
+ if(pn)pn.onclick=()=>{if(mushafPage<pages.length-1){mushafPage++;renderMushaf();window.scrollTo(0,0);}};
+ const playBtn=$("playAllBtn");if(playBtn)playBtn.onclick=()=>playAyatQueue(pageVerses.map(v=>({g:v.id,el:"mushaf-ayat-"+(v.n-1)})));
  body.querySelectorAll(".mushaf-ayah[data-global]").forEach(el=>{const go1=()=>playAyatQueue([{g:+el.dataset.global,el:el.id}]);el.onclick=go1;el.onkeydown=e=>{if(e.key==="Enter")go1();};});
 }
 function renderQuran(){
@@ -1671,7 +1721,7 @@ function renderQuran(){
   $("quranSurahs").innerHTML='<div class="search">'+icon("search")+'<input id="surahSearch" type="search" placeholder="'+t("surahSearchPh")+'" aria-label="'+t("surahSearchPh")+'"></div><div id="surahList"></div>';
   const draw=q=>{const list=SURAHS.map((n,i)=>({n,i:i+1})).filter(s=>!q||s.n.toLowerCase().includes(q)||String(s.i)===q);
    $("surahList").innerHTML=list.map(s=>'<button class="surah-row" style="width:100%;text-align:start;background:none;border:none;color:var(--text)" data-surah="'+s.i+'"><span class="no">'+s.i+'</span><span class="info"><span class="nm" dir="ltr">'+s.n+'</span><div class="ds">'+(lang==="ur"?"عربی + اردو ترجمہ ساتھ ساتھ":"Arabic + translation together")+'</div></span>'+icon("chev")+"</button>").join("")||'<p class="muted">'+t("noName")+"</p>";
-   $("surahList").querySelectorAll("[data-surah]").forEach(b=>b.onclick=()=>{mushafSurah=+b.dataset.surah;store.set("mushafSurah",mushafSurah);quranTab="read";renderQuran();});};
+   $("surahList").querySelectorAll("[data-surah]").forEach(b=>b.onclick=()=>{mushafSurah=+b.dataset.surah;mushafPage=0;store.set("mushafSurah",mushafSurah);quranTab="read";renderQuran();});};
   draw("");$("surahSearch").oninput=e=>draw(e.target.value.trim().toLowerCase());
  }
 }
@@ -2353,7 +2403,7 @@ function drawHadithChapter(){
 /* Remote config — GitHub Pages hosting (usmandhddi/noor-e-ramadan); app still works fully offline if unreachable.
    UPDATE_CHECK_URL: JSON like {"versionCode":7,"version":"1.6","apkUrl":"https://…/Noor-E-Ramadan.apk","notesUr":"…","notesEn":"…"}
    CALENDAR_JSON_URL: JSON array (or {"schedule":[…]}) of {"day":1,"date":"2027-02-18","sehar":"05:33","iftar":"18:08"} — overrides embedded calendar, cached on device. */
-const APP_VERSION="2.2",APP_VERSION_CODE=13;
+const APP_VERSION="2.3",APP_VERSION_CODE=14;
 const UPDATE_CHECK_URL="https://usmandhddi.github.io/noor-e-ramadan/update.json";
 const CALENDAR_JSON_URL="https://usmandhddi.github.io/noor-e-ramadan/calendar.json";
 Object.assign(I18N.ur,{guideTile:"اسلامی رہنما",guideSub:"اپنے اسلامی سوالات پوچھیں",guideDesc:"روزہ، نماز، زکوٰۃ، تراویح اور رمضان کے بارے میں سوال پوچھیں — جواب قرآن و حدیث کے حوالے کے ساتھ ملے گا۔",guideModeKb:"آف لائن علمی ذخیرہ",guidePh:"اپنا سوال لکھیں…",guideWelcome:"السلام علیکم! میں آپ کا اسلامی رہنما ہوں۔ روزہ، نماز، زکوٰۃ، تراویح، سحری و افطار یا رمضان کے کسی بھی مسئلے پر سوال پوچھیں، یا نیچے دیے گئے سوالات میں سے کوئی منتخب کریں۔",guideDisclaimer:"یہ رہنمائی عام معلومات کے لیے ہے۔ فتویٰ اور ذاتی مسائل میں مستند مفتی سے ضرور تصدیق کریں۔",guideNoAnswer:"معذرت، اس سوال کا جواب میرے آف لائن ذخیرے میں نہیں ملا۔ سوال کو سادہ الفاظ میں دوبارہ لکھیں، مثلاً: «روزہ کن چیزوں سے ٹوٹتا ہے؟» یا «زکوٰۃ کا نصاب کیا ہے؟»۔ فتویٰ کے مسائل میں مستند مفتی سے رجوع کریں۔",updateTitle:"نئی اپڈیٹ دستیاب ہے",updateBtn:"اپڈیٹ ڈاؤن لوڈ کریں",updateLater:"بعد میں",appVersion:"ایپ ورژن",updateCheckBtn:"Update check karein",updateChecking:"اپڈیٹ چیک ہو رہی ہے…",updateLatest:"آپ کے پاس تازہ ترین ورژن ہے",updateAvailMsg:"نئی اپڈیٹ دستیاب ہے — ہوم پر بینر سے ڈاؤن لوڈ کریں",updateError:"انٹرنیٹ سے رابطہ نہیں ہوا — انٹرنیٹ آن کر کے دوبارہ کوشش کریں",updateCurrent:"موجودہ ورژن"});

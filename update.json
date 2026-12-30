@@ -1,7 +1,7 @@
 {
- "versionCode": 13,
- "version": "2.2",
+ "versionCode": 14,
+ "version": "2.3",
  "apkUrl": "https://usmandhddi.github.io/noor-e-ramadan/Noor-E-Ramadan.apk",
- "notesUr": "نئی اپڈیٹ v2.2: قرآن اب مصحف کے صفحے کی طرح کھلے گا — عربی (انڈو پاک رسم) اوپر، اردو ترجمہ ہر آیت کے نیچے، دونوں ساتھ ساتھ۔ اسلامی رہنما میں Quran.com (اردو ترجمہ جالندھری) اور HadeethEnc شامل، اور سادہ سوالات کی سمجھ بہتر۔",
- "notesEn": "New update v2.2: Quran now opens like a mushaf page — Arabic (Indo-Pak script) above, translation below every ayah, always together. Islamic Guide uses Quran.com (Urdu Jalandhry) and HadeethEnc, and understands simple questions better."
+ "notesUr": "نئی اپڈیٹ v2.3: قرآن سادہ مکمل لائنوں میں، 15/16 لائن والے مصحف کی طرح صفحہ بہ صفحہ۔ ترجمہ ہمیشہ اردو میں پہلے، English کا بٹن قرآن میں ہی۔ Settings کے بٹنوں کی ترتیب بھی ٹھیک کر دی۔",
+ "notesEn": "New update v2.3: Quran in simple complete flowing lines, page by page like a 15/16-line mushaf. Urdu translation by default with an English toggle in the reader. Settings buttons tidied."
 }
