@@ -2291,7 +2291,7 @@ function drawHadithChapter(){
 /* Remote config — GitHub Pages hosting (usmandhddi/noor-e-ramadan); app still works fully offline if unreachable.
    UPDATE_CHECK_URL: JSON like {"versionCode":7,"version":"1.6","apkUrl":"https://…/Noor-E-Ramadan.apk","notesUr":"…","notesEn":"…"}
    CALENDAR_JSON_URL: JSON array (or {"schedule":[…]}) of {"day":1,"date":"2027-02-18","sehar":"05:33","iftar":"18:08"} — overrides embedded calendar, cached on device. */
-const APP_VERSION="2.1",APP_VERSION_CODE=12;
+const APP_VERSION="2.2",APP_VERSION_CODE=13;
 const UPDATE_CHECK_URL="https://usmandhddi.github.io/noor-e-ramadan/update.json";
 const CALENDAR_JSON_URL="https://usmandhddi.github.io/noor-e-ramadan/calendar.json";
 Object.assign(I18N.ur,{guideTile:"اسلامی رہنما",guideSub:"اپنے اسلامی سوالات پوچھیں",guideDesc:"روزہ، نماز، زکوٰۃ، تراویح اور رمضان کے بارے میں سوال پوچھیں — جواب قرآن و حدیث کے حوالے کے ساتھ ملے گا۔",guideModeKb:"آف لائن علمی ذخیرہ",guidePh:"اپنا سوال لکھیں…",guideWelcome:"السلام علیکم! میں آپ کا اسلامی رہنما ہوں۔ روزہ، نماز، زکوٰۃ، تراویح، سحری و افطار یا رمضان کے کسی بھی مسئلے پر سوال پوچھیں، یا نیچے دیے گئے سوالات میں سے کوئی منتخب کریں۔",guideDisclaimer:"یہ رہنمائی عام معلومات کے لیے ہے۔ فتویٰ اور ذاتی مسائل میں مستند مفتی سے ضرور تصدیق کریں۔",guideNoAnswer:"معذرت، اس سوال کا جواب میرے آف لائن ذخیرے میں نہیں ملا۔ سوال کو سادہ الفاظ میں دوبارہ لکھیں، مثلاً: «روزہ کن چیزوں سے ٹوٹتا ہے؟» یا «زکوٰۃ کا نصاب کیا ہے؟»۔ فتویٰ کے مسائل میں مستند مفتی سے رجوع کریں۔",updateTitle:"نئی اپڈیٹ دستیاب ہے",updateBtn:"اپڈیٹ ڈاؤن لوڈ کریں",updateLater:"بعد میں",appVersion:"ایپ ورژن",updateCheckBtn:"Update check karein",updateChecking:"اپڈیٹ چیک ہو رہی ہے…",updateLatest:"آپ کے پاس تازہ ترین ورژن ہے",updateAvailMsg:"نئی اپڈیٹ دستیاب ہے — ہوم پر بینر سے ڈاؤن لوڈ کریں",updateError:"انٹرنیٹ سے رابطہ نہیں ہوا — انٹرنیٹ آن کر کے دوبارہ کوشش کریں",updateCurrent:"موجودہ ورژن"});
@@ -2393,9 +2393,9 @@ KB_EXTRA.forEach(e=>KB.push(e));
 
 const GUIDE_CHIPS_ROMAN=["Roza kin cheezon se toot jata hai?","Zakat ka nisab aur hisaab kya hai?","Taraweeh kitni rakatein hain?","Laylatul Qadr kab hoti hai aur is ki dua kya hai?","Sehri aur iftar ka sahi waqt kya hai?","Qaza roza aur kaffara kya hai?","Fitrana kis par wajib hai aur kitna hai?","Itikaf ki fazilat aur tareeqa kya hai?","Bhool kar kha pi liya to roza hoga?","Namaz ki ahmiyat aur auqaat kya hain?"];
 const GUIDE_TEXT={
- ur:{welcome:"السلام علیکم! میں آپ کا اسلامی رہنما ہوں۔ اپنا سوال لکھ کر پوچھیں — اردو، Roman Urdu یا English، جس زبان میں لکھیں گے اسی میں جواب ملے گا۔",ph:"اپنا سوال لکھیں…",disclaimer:"یہ رہنمائی عام معلومات کے لیے ہے۔ فتویٰ اور ذاتی مسائل کے لیے مستند مفتی سے تصدیق کریں۔",noAnswer:"معذرت، اس سوال کا واضح جواب میرے آف لائن ذخیرے میں نہیں ملا۔ قریب ترین موضوعات یہ ہیں، ان میں سے کسی پر سوال لکھیں یا نیچے دیے گئے سوالات منتخب کریں:",also:"اس سے متعلق ایک اور اہم بات:"},
- roman:{welcome:"Assalamu alaikum! Main aap ka Islamic Guide hoon. Apna sawal likh kar poochein — Urdu, Roman Urdu ya English, jis zuban mein likhein ge usi mein jawab mile ga.",ph:"Apna sawal likhein… (Roman Urdu bhi chalegi)",disclaimer:"Ye rehnumai aam maloomat ke liye hai. Fatwa aur zaati masail ke liye mustanad mufti se tasdeeq karein.",noAnswer:"Mazrat, is sawal ka wazeh jawab mere offline zakhire mein nahi mila. Qareeb tareen mauzuaat ye hain, in mein se kisi par sawal likhein ya neeche diye gaye sawalaat muntakhib karein:",also:"Is se mutaliq aik aur ahem baat:"},
- en:{welcome:"Assalamu alaikum! I am your Islamic Guide. Type your question — Urdu, Roman Urdu or English; I will reply in the language you write in.",ph:"Type your question…",disclaimer:"This guidance is general information. For fatwa and personal matters, please confirm with a qualified mufti.",noAnswer:"Sorry, I could not find a clear answer in my offline knowledge base. The closest topics are below — ask about one of them or pick a suggested question:",also:"One more related point:"}};
+ ur:{welcome:"السلام علیکم! میں آپ کا اسلامی رہنما ہوں۔ اپنا سوال لکھ کر پوچھیں — اردو، Roman Urdu یا English، جس زبان میں لکھیں گے اسی میں جواب ملے گا۔ آیت کے لیے 2:255 اور حدیث کے لیے حدیث نمبر لکھیں۔",ph:"اپنا سوال لکھیں…",disclaimer:"یہ رہنمائی عام معلومات کے لیے ہے۔ فتویٰ اور ذاتی مسائل کے لیے مستند مفتی سے تصدیق کریں۔",noAnswer:"معذرت، اس سوال کا واضح جواب میرے آف لائن ذخیرے میں نہیں ملا۔ قریب ترین موضوعات یہ ہیں، ان میں سے کسی پر سوال لکھیں یا نیچے دیے گئے سوالات منتخب کریں:",also:"اس سے متعلق ایک اور اہم بات:"},
+ roman:{welcome:"Assalamu alaikum! Main aap ka Islamic Guide hoon. Apna sawal likh kar poochein — Urdu, Roman Urdu ya English, jis zuban mein likhein ge usi mein jawab mile ga. Ayat ke liye 2:255 aur hadith ke liye hadith number likhein.",ph:"Apna sawal likhein… (Roman Urdu bhi chalegi)",disclaimer:"Ye rehnumai aam maloomat ke liye hai. Fatwa aur zaati masail ke liye mustanad mufti se tasdeeq karein.",noAnswer:"Mazrat, is sawal ka wazeh jawab mere offline zakhire mein nahi mila. Qareeb tareen mauzuaat ye hain, in mein se kisi par sawal likhein ya neeche diye gaye sawalaat muntakhib karein:",also:"Is se mutaliq aik aur ahem baat:"},
+ en:{welcome:"Assalamu alaikum! I am your Islamic Guide. Type your question — Urdu, Roman Urdu or English; I will reply in the language you write in. For a verse type 2:255, for a hadith type its number.",ph:"Type your question…",disclaimer:"This guidance is general information. For fatwa and personal matters, please confirm with a qualified mufti.",noAnswer:"Sorry, I could not find a clear answer in my offline knowledge base. The closest topics are below — ask about one of them or pick a suggested question:",also:"One more related point:"}};
 let guideLang=store.get("guideLang","auto");if(!["auto","ur","roman","en"].includes(guideLang))guideLang="auto";
 const GUIDE_BOOST={2:["sehri khana barkat"],4:["roza toot wajah khana peena"],17:["zakat kitna","zakat paiso","zakat paisay","zakat money","zakat pay","zakat percent","zakat hisaab","زکوٰۃ کتنی دینی"],22:["wuzu namaz","wuzu nahi namaz","wudu prayer"],24:["ghusl farz kab","ghusl kab wajib"],71:["sehri waqt khatam","sehar time khatam","sehri time","iftar waqt kab"],11:["taraweeh rakat kitna","tarawih rakahs how many"],16:["zakat nisab kitna"],85:["namaz rakat fajr zuhar asar maghrib isha"]};
 const GUIDE_SYN={namaaz:"namaz",namazain:"namaz",rozah:"roza",roze:"roza",rozay:"roza",rozon:"roza",zakaat:"zakat",zakaah:"zakat",wudhu:"wuzu",wudoo:"wuzu",ablution:"wuzu",gusal:"ghusl",taraveeh:"taraweeh",tarawih:"taraweeh",taraweeh:"taraweeh",sahri:"sehar",sehri:"sehar",suhoor:"sehar",iftari:"iftar",masjed:"masjid",kuran:"quran",quraan:"quran",hadees:"hadith",duaa:"dua",jummah:"juma",jumma:"juma",shadi:"nikah",virasat:"wirasat",kaffarah:"kaffara",kafara:"kaffara",qadha:"qaza",kazaa:"qaza",fitra:"fitrana",sadqah:"sadqa",sadaqah:"sadqa",aitikaf:"itikaf",etikaaf:"itikaf",laylat:"laylatul",shab:"laylatul",ulti:"qe",vomiting:"qe",vomit:"qe",periods:"haiz",period:"haiz",menstruation:"haiz",pregnant:"hamla",hamal:"hamla",bimar:"bimar",beemar:"bimar",sick:"bimar",illness:"bimar",travel:"safar",travelling:"safar",traveling:"safar",journey:"safar",rakahs:"rakat",rakats:"rakat",rakah:"rakat",rakatein:"rakat",rakatain:"rakat",prayer:"namaz",prayers:"namaz",salah:"namaz",salaat:"namaz",fast:"roza",fasting:"roza",fasts:"roza",breaks:"toot",break:"toot",broken:"toot",tootta:"toot",tootna:"toot",tootne:"toot",tootny:"toot",tootega:"toot",tootay:"toot",parhna:"parh",parhni:"parh",parhne:"parh",parhen:"parh",parhta:"parh",parhti:"parh",karna:"kar",karni:"kar",karne:"kar",karein:"kar",karun:"kar",karoon:"kar",dena:"de",deni:"de",dete:"de",kitni:"kitna",kitne:"kitna",kitnaa:"kitna",waja:"wajah",wajahat:"wajah",masla:"masala",masail:"masala",tareeqah:"tareeqa",tarika:"tareeqa",waqt:"waqt",time:"waqt",times:"waqt",auqat:"waqt",kab:"kab",when:"kab",kaise:"kaise",kesay:"kaise",kaisay:"kaise",how:"kaise",kya:"kya",what:"kya",kyun:"kyun",kyon:"kyun",why:"kyun",kis:"kis",which:"kis",who:"kaun",kaun:"kaun",kon:"kaun"};
@@ -2453,6 +2453,80 @@ function drawGuideMsgs(){
  const last=box.lastElementChild;if(last)last.scrollIntoView({behavior:"smooth",block:"end"});
 }
 function pushGuideMsg(role,text,ref){guideMsgs.push({role:role,text:text,ref:ref||""});if(guideMsgs.length>60)guideMsgs=guideMsgs.slice(-60);store.set("guideMsgs",guideMsgs);drawGuideMsgs();}
+/* ---- v2.2 QuranEnc + HadeethEnc verified lookup (no key needed) ----
+   Ayat reference (2:255, Surah Baqarah ayat 255, سورہ بقرہ آیت 255) ->
+   QuranEnc arabic + translation (urdu_junagarhi / english_saheeh).
+   Hadith id / niyyat topic -> HadeethEnc (language ur/en) with
+   attribution + grade. Any failure falls back to offline KB. */
+const GUIDE_AYAH_COUNTS=[7,286,200,176,120,165,206,75,129,109,123,111,43,52,99,128,111,110,98,135,112,78,118,64,77,227,93,88,69,60,34,30,73,54,45,83,182,88,75,85,54,53,89,59,37,35,38,29,18,45,60,49,62,55,78,96,29,22,24,13,14,11,11,18,12,12,30,52,52,44,28,28,20,56,40,31,50,40,46,42,29,19,36,25,22,17,19,26,30,20,15,21,11,8,8,19,5,8,8,11,11,8,3,9,5,4,7,3,6,3,5,4,5,6];
+const GUIDE_SURAH_ALIAS={fatiha:1,fateha:1,baqarah:2,baqara:2,baqrah:2,imran:3,nisa:4,maidah:5,anam:6,araf:7,anfal:8,tawbah:9,tauba:9,yunus:10,hud:11,yusuf:12,raad:13,ibrahim:14,hijr:15,nahl:16,isra:17,kahf:18,maryam:19,taha:20,anbiya:21,hajj:22,muminun:23,nur:24,noor:24,furqan:25,shuara:26,naml:27,qasas:28,ankabut:29,rum:30,luqman:31,sajdah:32,ahzab:33,saba:34,fatir:35,yasin:36,yaseen:36,saffat:37,sad:38,zumar:39,ghafir:40,fussilat:41,shura:42,zukhruf:43,dukhan:44,jasiyah:45,ahqaf:46,muhammad:47,fath:48,hujurat:49,qaf:50,zariyat:51,tur:52,najm:53,qamar:54,rahman:55,waqiah:56,waqia:56,hadid:57,mujadila:58,hashr:59,mumtahanah:60,saff:61,jumuah:62,juma:62,munafiqun:63,taghabun:64,talaq:65,tahrim:66,mulk:67,qalam:68,haqqah:69,maarij:70,nuh:71,jinn:72,muzzammil:73,muddaththir:74,qiyamah:75,insan:76,mursalat:77,naba:78,naziat:79,abasa:80,takwir:81,infitar:82,mutaffifin:83,inshiqaq:84,buruj:85,tariq:86,ala:87,ghashiyah:88,fajr:89,balad:90,shams:91,layl:92,duha:93,sharh:94,tin:95,alaq:96,qadr:97,bayyinah:98,zalzalah:99,adiyat:100,qariah:101,takathur:102,asr:103,humazah:104,fil:105,quraysh:106,maun:107,kawthar:108,kafirun:109,nasr:110,masad:111,ikhlas:112,falaq:113,nas:114};
+const GUIDE_SURAH_UR={"الفاتحہ":1,"البقرہ":2,"بقرہ":2,"آل عمران":3,"النساء":4,"المائدہ":5,"الانعام":6,"الاعراف":7,"الانفال":8,"التوبہ":9,"یونس":10,"ہود":11,"یوسف":12,"الرعد":13,"ابراہیم":14,"الحجر":15,"النحل":16,"الاسراء":17,"الکہف":18,"کہف":18,"مریم":19,"طہ":20,"الانبیاء":21,"الحج":22,"المومنون":23,"النور":24,"الفرقان":25,"الشعراء":26,"النمل":27,"القصص":28,"العنکبوت":29,"الروم":30,"لقمان":31,"السجدہ":32,"الاحزاب":33,"سبا":34,"فاطر":35,"یٰسین":36,"یس":36,"یاسین":36,"الصافات":37,"ص":38,"الزمر":39,"غافر":40,"فصلت":41,"الشوریٰ":42,"الزخرف":43,"الدخان":44,"الجاثیہ":45,"الاحقاف":46,"محمد":47,"الفتح":48,"الحجرات":49,"ق":50,"الذاریات":51,"الطور":52,"النجم":53,"القمر":54,"الرحمٰن":55,"الرحمن":55,"رحمن":55,"الواقعہ":56,"واقعہ":56,"الحدید":57,"المجادلہ":58,"الحشر":59,"الممتحنہ":60,"الصف":61,"الجمعہ":62,"المنافقون":63,"التغابن":64,"الطلاق":65,"التحریم":66,"الملک":67,"ملک":67,"القلم":68,"الحاقہ":69,"المعارج":70,"نوح":71,"الجن":72,"المزمل":73,"المدثر":74,"القیامہ":75,"الانسان":76,"المرسلات":77,"النبا":78,"النازعات":79,"عبس":80,"التکویر":81,"الانفطار":82,"المطففین":83,"الانشقاق":84,"البروج":85,"الطارق":86,"الاعلیٰ":87,"الغاشیہ":88,"الفجر":89,"البلد":90,"الشمس":91,"اللیل":92,"الضحیٰ":93,"الشرح":94,"التین":95,"العلق":96,"القدر":97,"البینہ":98,"الزلزلہ":99,"العادیات":100,"القارعہ":101,"التکاثر":102,"العصر":103,"الہمزہ":104,"الفیل":105,"قریش":106,"الماعون":107,"الکوثر":108,"الکافرون":109,"النصر":110,"المسد":111,"الاخلاص":112,"اخلاص":112,"الفلق":113,"الناس":114};
+function guideDigits(s){return String(s||"").replace(/[۰-۹]/g,d=>"۰۱۲۳۴۵۶۷۸۹".indexOf(d)).replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d));}
+function parseAyatRef(q){
+ const raw=guideDigits(q);const low=raw.toLowerCase();
+ if(/ayat\s*al[-\s]?kursi|ayatul\s*kursi|آیت الکرسی|ایۃ الکرسی/.test(low))return{surah:2,ayah:255};
+ let m=low.match(/\b(\d{1,3})\s*[:\/]\s*(\d{1,3})\b/);
+ if(m){const s=+m[1],a=+m[2];if(s>=1&&s<=114&&a>=1&&a<=GUIDE_AYAH_COUNTS[s-1])return{surah:s,ayah:a};return null;}
+ const numM=low.match(/(?:ayat|ayah|verse|آیت|ایت)\s*(?:number|no\.?|نمبر)?\s*(\d{1,3})/)||low.match(/(\d{1,3})\s*(?:ayat|ayah|verse|آیت|ایت)/);
+ if(!numM)return null;
+ const ayah=+numM[1];let surah=null;
+ for(const name in GUIDE_SURAH_UR){if(raw.includes(name)){surah=GUIDE_SURAH_UR[name];break;}}
+ if(!surah){const toks=low.replace(/[^a-z ]/g," ").split(/\s+/).filter(Boolean);
+  for(const t of toks){const c=t.replace(/^al/,"");if(GUIDE_SURAH_ALIAS[t]){surah=GUIDE_SURAH_ALIAS[t];break;}if(GUIDE_SURAH_ALIAS[c]){surah=GUIDE_SURAH_ALIAS[c];break;}}}
+ if(surah&&ayah>=1&&ayah<=GUIDE_AYAH_COUNTS[surah-1])return{surah:surah,ayah:ayah};
+ return null;
+}
+function parseHadithRef(q){
+ const raw=guideDigits(q);const low=raw.toLowerCase();
+ const wants=/hadith|hadeeth|حدیث|احادیث/.test(low);
+ let m=low.match(/(?:hadith|hadeeth|حدیث)\s*(?:number|no\.?|id|نمبر)?\s*#?\s*(\d{2,6})/);
+ if(m)return{id:+m[1]};
+ if(/niyyat|niyat|intention|نیت/.test(low)&&(wants||/amal|aamal|اعمال|daromadar|دارومدار/.test(low)))return{id:4560};
+ if(wants&&/(sunao|dikhao|batao|show|tell|share|سناؤ|دکھاؤ|بتاؤ|بیان)/.test(low))return{id:4560};
+ return null;
+}
+async function guideFetchJSON(url){
+ const ctl=(typeof AbortController!=="undefined")?new AbortController():null;
+ const timer=ctl?setTimeout(()=>ctl.abort(),12000):null;
+ try{const r=await fetch(url,ctl?{signal:ctl.signal}:{});if(!r.ok)throw new Error("http "+r.status);return await r.json();}
+ finally{if(timer)clearTimeout(timer);}
+}
+const GUIDE_API_TEXT={
+ ur:{ayat:"آیت",trans:"ترجمہ",src:"ماخذ: QuranEnc (اردو ترجمہ: محمد جوناگڑھی)",hadith:"حدیث",grade:"درجہ",hsrc:"ماخذ: HadeethEnc",fail:"معذرت، اس وقت آن لائن ماخذ سے آیت/حدیث نہیں مل سکی (انٹرنیٹ چیک کریں)۔ نیچے آف لائن رہنمائی دی جا رہی ہے:"},
+ roman:{ayat:"Ayat",trans:"Tarjuma",src:"Source: QuranEnc (Urdu tarjuma: Muhammad Junagarhi)",hadith:"Hadith",grade:"Grade",hsrc:"Source: HadeethEnc",fail:"Mazrat, is waqt online source se ayat/hadith nahi mil saki (internet check karein). Neeche offline rehnumai di ja rahi hai:"},
+ en:{ayat:"Verse",trans:"Translation",src:"Source: QuranEnc (English: Saheeh International)",hadith:"Hadith",grade:"Grade",hsrc:"Source: HadeethEnc",fail:"Sorry, the online source could not be reached right now (please check your internet). Here is the offline guidance:"}};
+async function guideApiAnswer(q){
+ const al=guideAnswerLang(q);const T=GUIDE_API_TEXT[al]||GUIDE_API_TEXT.ur;
+ const ayat=parseAyatRef(q);
+ if(ayat){
+  try{
+   const key=al==="en"?"english_saheeh":"urdu_junagarhi";
+   const j=await guideFetchJSON("https://quranenc.com/api/v1/translation/aya/"+key+"/"+ayat.surah+"/"+ayat.ayah);
+   const r=j&&j.result;
+   if(r&&r.arabic_text&&r.translation){
+    const surahName=(typeof SURAHS!=="undefined"?SURAHS.split("|")[ayat.surah-1]:"Surah "+ayat.surah);
+    return{text:r.arabic_text+"\n\n"+T.trans+": "+r.translation,ref:T.ayat+" "+ayat.surah+":"+ayat.ayah+" · "+surahName+" · "+T.src,lang:al};
+   }
+  }catch(e){}
+  const kb=kbAnswer(q);return{text:T.fail+"\n\n"+kb.text,ref:kb.ref,lang:al};
+ }
+ const had=parseHadithRef(q);
+ if(had){
+  try{
+   const lng=al==="en"?"en":"ur";
+   const j=await guideFetchJSON("https://hadeethenc.com/api/v1/hadeeths/one?language="+lng+"&id="+had.id);
+   if(j&&j.hadeeth){
+    let ref=T.hadith+" #"+j.id;
+    if(j.attribution)ref+=" · "+j.attribution;
+    if(j.grade)ref+=" · "+T.grade+": "+j.grade;
+    ref+=" · "+T.hsrc;
+    return{text:(j.title?j.title+"\n\n":"")+j.hadeeth,ref:ref,lang:al};
+   }
+  }catch(e){}
+  const kb=kbAnswer(q);return{text:T.fail+"\n\n"+kb.text,ref:kb.ref,lang:al};
+ }
+ return null;
+}
 async function sendGuideQuestion(q){
  q=String(q||"").trim();if(!q||guideBusy)return;
  guideBusy=true;$("guideSend").disabled=true;
@@ -2463,7 +2537,8 @@ async function sendGuideQuestion(q){
  box.appendChild(ty);ty.scrollIntoView({behavior:"smooth",block:"end"});
  const started=Date.now();
  let answer=null,ref="";
-const kb=kbAnswer(q);answer=kb.text;ref=kb.ref;
+ try{const apiAns=await guideApiAnswer(q);if(apiAns){answer=apiAns.text;ref=apiAns.ref;}}catch(e){}
+ if(answer===null){const kb=kbAnswer(q);answer=kb.text;ref=kb.ref;}
  const wait=Math.max(0,650-(Date.now()-started));
  setTimeout(()=>{const el=$("guideTyping");if(el)el.remove();pushGuideMsg("bot",answer,ref);
   guideBusy=false;const sb=$("guideSend");if(sb)sb.disabled=false;},wait);

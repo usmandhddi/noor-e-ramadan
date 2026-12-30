@@ -1,7 +1,7 @@
 {
- "versionCode": 12,
- "version": "2.1",
+ "versionCode": 13,
+ "version": "2.2",
  "apkUrl": "https://usmandhddi.github.io/noor-e-ramadan/Noor-E-Ramadan.apk",
- "notesUr": "نئی اپڈیٹ v2.1: اپڈیٹ بینر کا ڈاؤن لوڈ بٹن ٹھیک کر دیا ہے — اب بٹن دبانے سے اپڈیٹ براہ راست ڈاؤن لوڈ ہوگی۔ نوٹ: اگر آپ پرانے ورژن پر ہیں تو یہ ورژن ایک دفعہ لنک سے خود ڈاؤن لوڈ کر کے انسٹال کریں، اس کے بعد بینر کا بٹن کام کرے گا۔",
- "notesEn": "New update v2.1: fixed the update banner download button — tapping it now downloads the update directly. Note: if you are on an older version, download and install this version once from the link; after that the banner button will work."
+ "notesUr": "نئی اپڈیٹ v2.2: اسلامی رہنما میں QuranEnc اور HadeethEnc شامل — آیت کے لیے 2:255 لکھیں، عربی متن اور اردو ترجمہ حوالے کے ساتھ ملے گا؛ حدیث نمبر لکھنے پر حدیث متن، حوالہ اور درجہ کے ساتھ ملے گی۔ انٹرنیٹ نہ ہو تو آف لائن جواب ملے گا۔",
+ "notesEn": "New update v2.2: Islamic Guide now uses QuranEnc and HadeethEnc — type 2:255 for a verse with Arabic text and translation, or a hadith number for the hadith text with attribution and grade. Offline, it falls back to the built-in answers."
 }
