@@ -763,6 +763,12 @@ body.eid .bottom-nav{background:color-mix(in srgb,#FFF3D6 88%,transparent)}
 .mushaf-tr{font-size:16.5px;line-height:2.15}
 .mushaf-tr .trline{margin:0 0 8px}
 .mushaf-tr .trno{color:#B8860B;font-weight:800;font-family:var(--font-lat);font-size:13.5px}
+.ayah-block{padding:16px 4px 14px;border-bottom:1.5px solid rgba(184,134,11,.35);cursor:pointer;border-radius:10px}
+.ayah-block:last-of-type{border-bottom:none}
+.ayah-block.hl{background:#CDEBD3;color:#123B24}
+[data-theme="dark"] .ayah-block.hl{background:#1E4D33;color:#EAF7EE}
+.ayah-ar{font-family:var(--font-ar);text-align:right;line-height:2.3}
+.ayah-tr{font-size:17px;line-height:2.15;margin-top:8px}
 .mushaf-foot{text-align:center;font-size:12px;opacity:.7;margin-top:14px}
 .mushaf-nav{display:flex;gap:8px;align-items:center;margin-top:12px}
 .mushaf-nav select{flex:1;min-width:0;min-height:48px;padding:10px 12px;border-radius:12px;border:1px solid var(--border,#ccc);background:var(--card);color:var(--text);font-weight:700}
@@ -1629,12 +1635,11 @@ function renderPrayer(){
  $("prayerSI").innerHTML=ramadanOver()?"":siCardsHTML(row,"");
 }
 /* ================= QURAN ================= */
-/* ---- v2.3 mushaf reader: simple flowing lines like a 15/16-line
-   printed Quran. Arabic ayat flow continuously with inline end
-   markers, paginated ~15 lines per page. Translation below the
-   Arabic block, Urdu (Jalandhry 234) by DEFAULT even in English UI,
-   English (Saheeh 20) via toggle in the reader. Quran.com API v4
-   text_indopak, both translations fetched together, cache per surah. ---- */
+/* ---- v2.5 Quran reader: back to v2.2-style ayah-by-ayah blocks
+   (Usman found them most readable/user-friendly): Arabic Indo-Pak
+   large on top, translation directly below each ayah, clear spacing.
+   Urdu (Jalandhry 234) by DEFAULT even in English UI, English
+   (Saheeh 20) via toggle. Quran.com API v4 text_indopak. ---- */
 let mushafSurah=store.get("mushafSurah",1);if(!(mushafSurah>=1&&mushafSurah<=114))mushafSurah=1;
 let mushafTrLang=store.get("mushafTrLang","ur");if(mushafTrLang!=="en")mushafTrLang="ur";
 let mushafPage=0;
@@ -1661,30 +1666,15 @@ function mushafFallback(surah){
  if(surah===1)return QURAN_SAMPLE[0].ayat.map((a,i)=>({id:i+1,n:i+1,ar:a[0],ur:a[1],en:""}));
  return null;
 }
-/* Split verses into pages of about 15 printed lines: estimate lines
-   per ayah from Arabic length and current font size. */
-function mushafPages(verses){
- const charsPerLine=Math.max(22,Math.round(1150/quranFont));
- const pages=[];let cur=[],lines=0;
- verses.forEach(v=>{
-  const est=Math.max(1,Math.ceil(String(v.ar).length/charsPerLine));
-  if(cur.length&&lines+est>15){pages.push(cur);cur=[];lines=0;}
-  cur.push(v);lines+=est;
- });
- if(cur.length)pages.push(cur);
- return pages.length?pages:[[]];
-}
-function mushafPageHTML(pageVerses,totalVerses){
+function mushafPageHTML(verses,totalVerses){
  const name=SURAHS[mushafSurah-1];
  const ur=mushafTrLang!=="en";
- const bismillah=(mushafPage===0&&mushafSurah!==1&&mushafSurah!==9)?'<div class="mushaf-bismillah" lang="ar" dir="rtl">بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ</div>':"";
- const arabic=pageVerses.map(v=>'<span class="mushaf-ayah" id="mushaf-ayat-'+(v.n-1)+'" data-global="'+v.id+'" role="button" tabindex="0">'+esc(v.ar)+' <span class="mushaf-ano">۝'+v.n+'</span></span>').join(" ");
- const trLines=pageVerses.map(v=>'<p class="trline"><span class="trno">('+v.n+')</span> '+esc(ur?(v.ur||v.en):(v.en||v.ur))+'</p>').join("");
- return '<div class="mushaf-page"><div class="mushaf-head"><span class="mushaf-orn">۞</span><span class="mushaf-surah-name" dir="ltr">'+esc(name)+'</span><span class="mushaf-orn">۞</span><div class="mushaf-surah-sub">'+(lang==="ur"?"سورۃ نمبر ":"Surah ")+mushafSurah+" · "+totalVerses+(lang==="ur"?" آیات":" ayahs")+'</div></div>'
-  +bismillah
-  +'<div class="mushaf-lines" lang="ar" dir="rtl" style="font-size:'+quranFont+'px">'+arabic+'</div>'
-  +'<div class="mushaf-trhead">'+(ur?"اردو ترجمہ":"English Translation")+'</div>'
-  +'<div class="mushaf-tr" dir="'+(ur?"rtl":"ltr")+'"'+(ur?' lang="ur"':"")+'>'+trLines+'</div>'
+ const bismillah=(mushafSurah!==1&&mushafSurah!==9)?'<div class="mushaf-bismillah" lang="ar" dir="rtl">بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ</div>':"";
+ const blocks=verses.map(v=>'<div class="ayah-block" id="mushaf-ayat-'+(v.n-1)+'" data-global="'+v.id+'" role="button" tabindex="0">'
+  +'<div class="ayah-ar" lang="ar" dir="rtl" style="font-size:'+quranFont+'px">'+esc(v.ar)+' <span class="mushaf-ano">۝'+v.n+'</span></div>'
+  +'<div class="ayah-tr" dir="'+(ur?"rtl":"ltr")+'"'+(ur?' lang="ur"':"")+'>'+esc(ur?(v.ur||v.en):(v.en||v.ur))+'</div></div>').join("");
+ return '<div class="mushaf-page"><div class="mushaf-head"><span class="mushaf-orn">۞</span><span class="mushaf-surah-name" dir="ltr">'+esc(name)+'</span><span class="mushaf-orn">۞</span><div class="mushaf-surah-sub">'+(lang==="ur"?"سورۃ نمبر ":"Surah ")+mushafSurah+" · "+totalVerses+(lang==="ur"?" آیات":" ayahs")+" · "+(ur?"اردو ترجمہ":"English Translation")+'</div></div>'
+  +bismillah+blocks
   +'<div class="mushaf-foot">'+(ur?"ترجمہ: فتح محمد جالندھری · ماخذ: Quran.com":"Translation: Saheeh International · Source: Quran.com")+'</div></div>';
 }
 async function renderMushaf(){
@@ -1715,19 +1705,9 @@ async function renderMushaf(){
  const body=$("mushafBody");if(!body)return;
  if(!verses){body.innerHTML='<p class="muted">'+(lang==="ur"?"انٹرنیٹ نہیں ہے اور یہ سورۃ محفوظ نہیں۔ انٹرنیٹ آن کر کے دوبارہ کھولیں، پھر یہ صفحہ محفوظ ہو جائے گا۔":"No internet and this surah is not saved yet. Open it once with internet and the page will be saved.")+'</p>';return;}
  mushafVerses=verses;
- const pages=mushafPages(verses);
- if(mushafPage>=pages.length)mushafPage=pages.length-1;
- if(mushafPage<0)mushafPage=0;
- const pageVerses=pages[mushafPage];
- body.innerHTML=mushafPageHTML(pageVerses,verses.length)
-  +'<div class="mushaf-pagenav"><button class="btn ghost" id="pagePrev" '+(mushafPage<=0?"disabled":"")+'>'+(lang==="ur"?"◀ پچھلا صفحہ":"◀ Prev Page")+'</button>'
-  +'<span class="mushaf-pageno">'+(mushafPage+1)+" / "+pages.length+'</span>'
-  +'<button class="btn ghost" id="pageNext" '+(mushafPage>=pages.length-1?"disabled":"")+'>'+(lang==="ur"?"اگلا صفحہ ▶":"Next Page ▶")+'</button></div>';
- const pp=$("pagePrev"),pn=$("pageNext");
- if(pp)pp.onclick=()=>{if(mushafPage>0){mushafPage--;renderMushaf();window.scrollTo(0,0);}};
- if(pn)pn.onclick=()=>{if(mushafPage<pages.length-1){mushafPage++;renderMushaf();window.scrollTo(0,0);}};
- const playBtn=$("playAllBtn");if(playBtn)playBtn.onclick=()=>playAyatQueue(pageVerses.map(v=>({g:v.id,el:"mushaf-ayat-"+(v.n-1)})));
- body.querySelectorAll(".mushaf-ayah[data-global]").forEach(el=>{const go1=()=>playAyatQueue([{g:+el.dataset.global,el:el.id}]);el.onclick=go1;el.onkeydown=e=>{if(e.key==="Enter")go1();};});
+ body.innerHTML=mushafPageHTML(verses,verses.length);
+ const playBtn=$("playAllBtn");if(playBtn)playBtn.onclick=()=>playAyatQueue(verses.map(v=>({g:v.id,el:"mushaf-ayat-"+(v.n-1)})));
+ body.querySelectorAll(".ayah-block[data-global]").forEach(el=>{const go1=()=>playAyatQueue([{g:+el.dataset.global,el:el.id}]);el.onclick=go1;el.onkeydown=e=>{if(e.key==="Enter")go1();};});
 }
 function renderQuran(){
  $("quranTitle").textContent=t("quran");
@@ -2434,7 +2414,7 @@ function drawHadithChapter(){
 /* Remote config — GitHub Pages hosting (usmandhddi/noor-e-ramadan); app still works fully offline if unreachable.
    UPDATE_CHECK_URL: JSON like {"versionCode":7,"version":"1.6","apkUrl":"https://…/Noor-E-Ramadan.apk","notesUr":"…","notesEn":"…"}
    CALENDAR_JSON_URL: JSON array (or {"schedule":[…]}) of {"day":1,"date":"2027-02-18","sehar":"05:33","iftar":"18:08"} — overrides embedded calendar, cached on device. */
-const APP_VERSION="2.4",APP_VERSION_CODE=15;
+const APP_VERSION="2.5",APP_VERSION_CODE=16;
 const UPDATE_CHECK_URL="https://usmandhddi.github.io/noor-e-ramadan/update.json";
 const CALENDAR_JSON_URL="https://usmandhddi.github.io/noor-e-ramadan/calendar.json";
 Object.assign(I18N.ur,{guideTile:"اسلامی رہنما",guideSub:"اپنے اسلامی سوالات پوچھیں",guideDesc:"روزہ، نماز، زکوٰۃ، تراویح اور رمضان کے بارے میں سوال پوچھیں — جواب قرآن و حدیث کے حوالے کے ساتھ ملے گا۔",guideModeKb:"آف لائن علمی ذخیرہ",guidePh:"اپنا سوال لکھیں…",guideWelcome:"السلام علیکم! میں آپ کا اسلامی رہنما ہوں۔ روزہ، نماز، زکوٰۃ، تراویح، سحری و افطار یا رمضان کے کسی بھی مسئلے پر سوال پوچھیں، یا نیچے دیے گئے سوالات میں سے کوئی منتخب کریں۔",guideDisclaimer:"یہ رہنمائی عام معلومات کے لیے ہے۔ فتویٰ اور ذاتی مسائل میں مستند مفتی سے ضرور تصدیق کریں۔",guideNoAnswer:"معذرت، اس سوال کا جواب میرے آف لائن ذخیرے میں نہیں ملا۔ سوال کو سادہ الفاظ میں دوبارہ لکھیں، مثلاً: «روزہ کن چیزوں سے ٹوٹتا ہے؟» یا «زکوٰۃ کا نصاب کیا ہے؟»۔ فتویٰ کے مسائل میں مستند مفتی سے رجوع کریں۔",updateTitle:"نئی اپڈیٹ دستیاب ہے",updateBtn:"اپڈیٹ ڈاؤن لوڈ کریں",updateLater:"بعد میں",appVersion:"ایپ ورژن",aboutContact:"ایپ کے بارے میں اور رابطہ",aboutApp:"نورِ رمضان — بہاولنگر",aboutBy:"تیار کردہ: عثمان",contactEmail:"ای میل",contactWhatsApp:"واٹس ایپ",contactCall:"کال کریں",contactNote:"تجاویز، مسائل یا رابطے کے لیے:",updateCheckBtn:"Update check karein",updateChecking:"اپڈیٹ چیک ہو رہی ہے…",updateLatest:"آپ کے پاس تازہ ترین ورژن ہے",updateAvailMsg:"نئی اپڈیٹ دستیاب ہے — ہوم پر بینر سے ڈاؤن لوڈ کریں",updateError:"انٹرنیٹ سے رابطہ نہیں ہوا — انٹرنیٹ آن کر کے دوبارہ کوشش کریں",updateCurrent:"موجودہ ورژن"});
