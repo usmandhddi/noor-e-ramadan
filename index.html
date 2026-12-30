@@ -718,6 +718,22 @@ body.eid #shell{background:linear-gradient(180deg,#FFEFC2,#FFF6DE 340px)}
 body.eid .topbar h1{color:#7A3B8F}
 body.eid .hero{outline:3px solid rgba(242,194,48,.75);outline-offset:-3px}
 body.eid .bottom-nav{background:color-mix(in srgb,#FFF3D6 88%,transparent)}
+.mushaf-page{background:#FFF9EA;border:3px double #B8860B;border-radius:18px;padding:22px 18px;margin-top:14px;box-shadow:0 6px 24px rgba(120,90,0,.18);color:#2B2110}
+[data-theme="dark"] .mushaf-page{background:#241E12;color:#F3E9D2;border-color:#C9A227}
+.mushaf-head{text-align:center;border:2px solid #B8860B;border-radius:14px;padding:12px 10px;background:linear-gradient(180deg,rgba(184,134,11,.14),rgba(184,134,11,.04));margin-bottom:16px}
+.mushaf-surah-name{font-family:var(--font-ar);font-size:28px;font-weight:800;margin:0 10px}
+.mushaf-orn{color:#B8860B;font-size:22px}
+.mushaf-surah-sub{font-size:13px;opacity:.75;margin-top:4px}
+.mushaf-bismillah{font-family:var(--font-ar);text-align:center;font-size:30px;line-height:2;margin:6px 0 14px}
+.mushaf-ayah{padding:12px 8px;border-bottom:1px solid rgba(184,134,11,.28);border-radius:10px;cursor:pointer}
+.mushaf-ayah.hl{background:#D8F3DC;color:#123B24}
+[data-theme="dark"] .mushaf-ayah.hl{background:#1E4D33;color:#EAF7EE}
+.mushaf-ar{font-family:var(--font-ar);text-align:right;line-height:2.3}
+.mushaf-ano{color:#B8860B;font-size:.62em;white-space:nowrap}
+.mushaf-tr{font-size:16px;line-height:2.1;margin-top:6px;opacity:.92}
+.mushaf-foot{text-align:center;font-size:12px;opacity:.7;margin-top:16px}
+.mushaf-nav{display:flex;gap:8px;align-items:center;margin-top:12px}
+.mushaf-nav select{flex:1;min-width:0;padding:12px;border-radius:12px;border:1px solid var(--border,#ccc);background:var(--card);color:var(--text);font-weight:700}
 </style>
 </head>
 <body>
@@ -1574,6 +1590,69 @@ function renderPrayer(){
  $("prayerSI").innerHTML=ramadanOver()?"":siCardsHTML(row,"");
 }
 /* ================= QURAN ================= */
+/* ---- v2.2 mushaf page reader: Arabic (Indo-Pak) above, translation
+   below every ayah, always together. Quran.com API v4 text_indopak +
+   Urdu translation 234 (Jalandhry) / English 20. Cache per surah. ---- */
+let mushafSurah=store.get("mushafSurah",1);if(!(mushafSurah>=1&&mushafSurah<=114))mushafSurah=1;
+let mushafVerses=null,mushafLoading=false;
+function mushafStrip(x){return String(x||"").replace(/<[^>]+>/g,"");}
+async function loadMushaf(surah){
+ const trId=lang==="en"?20:234;const cacheKey="mushaf_"+surah+"_"+trId;
+ const cached=store.get(cacheKey,null);
+ if(cached&&cached.length)return cached;
+ const url="https://api.quran.com/api/v4/verses/by_chapter/"+surah+"?language="+(lang==="en"?"en":"ur")+"&translations="+trId+"&fields=text_indopak&per_page=300";
+ const ctl=(typeof AbortController!=="undefined")?new AbortController():null;
+ const timer=ctl?setTimeout(()=>ctl.abort(),20000):null;
+ try{
+  const r=await fetch(url,ctl?{signal:ctl.signal}:{});if(!r.ok)throw new Error("http "+r.status);
+  const j=await r.json();
+  const verses=(j.verses||[]).map(v=>({id:v.id,n:v.verse_number,ar:v.text_indopak||"",tr:mushafStrip(v.translations&&v.translations[0]&&v.translations[0].text)}));
+  if(!verses.length)throw new Error("empty");
+  try{store.set(cacheKey,verses);}catch(e){}
+  return verses;
+ }finally{if(timer)clearTimeout(timer);}
+}
+function mushafFallback(surah){
+ if(surah===1)return QURAN_SAMPLE[0].ayat.map((a,i)=>({id:i+1,n:i+1,ar:a[0],tr:a[1]}));
+ return null;
+}
+function mushafPageHTML(verses){
+ const name=SURAHS[mushafSurah-1];
+ const bismillah=(mushafSurah!==1&&mushafSurah!==9)?'<div class="mushaf-bismillah" lang="ar" dir="rtl">بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ</div>':"";
+ return '<div class="mushaf-page"><div class="mushaf-head"><span class="mushaf-orn">۞</span><span class="mushaf-surah-name" dir="ltr">'+esc(name)+'</span><span class="mushaf-orn">۞</span><div class="mushaf-surah-sub">'+(lang==="ur"?"سورۃ نمبر ":"Surah ")+mushafSurah+" · "+verses.length+(lang==="ur"?" آیات":" ayahs")+'</div></div>'
+  +bismillah
+  +verses.map((v,i)=>'<div class="mushaf-ayah" id="mushaf-ayat-'+i+'" data-global="'+v.id+'" role="button" tabindex="0"><div class="mushaf-ar" lang="ar" dir="rtl" style="font-size:'+quranFont+'px">'+esc(v.ar)+' <span class="mushaf-ano">۝'+v.n+'</span></div><div class="mushaf-tr" dir="'+(lang==="en"?"ltr":"rtl")+'">'+esc(v.tr)+'</div></div>').join("")
+  +'<div class="mushaf-foot">'+(lang==="ur"?"ترجمہ: فتح محمد جالندھری · ماخذ: Quran.com":"Translation: Saheeh International · Source: Quran.com")+'</div></div>';
+}
+async function renderMushaf(){
+ const box=$("quranRead");
+ box.innerHTML='<div class="ctrl-row"><span class="lbl">'+t("fontSize")+'</span><div class="stepper"><button id="fsMinus" aria-label="-">−</button><span class="v">'+quranFont+'</span><button id="fsPlus" aria-label="+">+</button></div></div>'
+  +'<div class="mushaf-nav"><button class="btn ghost" id="mushafPrev" '+(mushafSurah<=1?"disabled":"")+'>'+(lang==="ur"?"پچھلی سورۃ":"Prev")+'</button>'
+  +'<select id="mushafSel" aria-label="Surah">'+SURAHS.map((n,i)=>'<option value="'+(i+1)+'"'+(i+1===mushafSurah?" selected":"")+'>'+(i+1)+". "+esc(n)+'</option>').join("")+'</select>'
+  +'<button class="btn ghost" id="mushafNext" '+(mushafSurah>=114?"disabled":"")+'>'+(lang==="ur"?"اگلی سورۃ":"Next")+'</button></div>'
+  +'<div class="recite-row"><span class="lbl">'+t("reciter")+'</span>'
+  +'<select id="reciterSel" aria-label="'+t("reciter")+'"><option value="ar.alafasy"'+(reciter==="ar.alafasy"?" selected":"")+'>مشاری العفاسی · Alafasy</option><option value="ar.husary"'+(reciter==="ar.husary"?" selected":"")+'>محمود الحصری · Husary</option></select>'
+  +'<button class="btn primary" id="playAllBtn">'+icon("play")+t("playAll")+'</button>'
+  +'<button class="btn ghost" id="stopReciteBtn">'+t("pause")+'</button></div>'
+  +'<p class="muted">'+t("tapAyat")+'</p><div id="mushafBody"><p class="muted">'+(lang==="ur"?"قرآن کا صفحہ لوڈ ہو رہا ہے…":"Loading Quran page…")+'</p></div>';
+ $("fsMinus").onclick=()=>{quranFont=Math.max(24,quranFont-2);store.set("quranFont",quranFont);renderMushaf();};
+ $("fsPlus").onclick=()=>{quranFont=Math.min(52,quranFont+2);store.set("quranFont",quranFont);renderMushaf();};
+ $("mushafPrev").onclick=()=>{if(mushafSurah>1){mushafSurah--;store.set("mushafSurah",mushafSurah);renderMushaf();}};
+ $("mushafNext").onclick=()=>{if(mushafSurah<114){mushafSurah++;store.set("mushafSurah",mushafSurah);renderMushaf();}};
+ $("mushafSel").onchange=e=>{mushafSurah=+e.target.value;store.set("mushafSurah",mushafSurah);renderMushaf();};
+ $("reciterSel").onchange=e=>{reciter=e.target.value;store.set("reciter",reciter);stopRecitation();};
+ $("stopReciteBtn").onclick=stopRecitation;
+ const surahAtStart=mushafSurah;
+ let verses=null;
+ try{verses=await loadMushaf(surahAtStart);}catch(e){verses=mushafFallback(surahAtStart);}
+ if(surahAtStart!==mushafSurah||quranTab!=="read")return;
+ const body=$("mushafBody");if(!body)return;
+ if(!verses){body.innerHTML='<p class="muted">'+(lang==="ur"?"انٹرنیٹ نہیں ہے اور یہ سورۃ محفوظ نہیں۔ انٹرنیٹ آن کر کے دوبارہ کھولیں، پھر یہ صفحہ محفوظ ہو جائے گا۔":"No internet and this surah is not saved yet. Open it once with internet and the page will be saved.")+'</p>';return;}
+ mushafVerses=verses;
+ body.innerHTML=mushafPageHTML(verses);
+ const playBtn=$("playAllBtn");if(playBtn)playBtn.onclick=()=>playAyatQueue(verses.map((v,i)=>({g:v.id,el:"mushaf-ayat-"+i})));
+ body.querySelectorAll(".mushaf-ayah[data-global]").forEach(el=>{const go1=()=>playAyatQueue([{g:+el.dataset.global,el:el.id}]);el.onclick=go1;el.onkeydown=e=>{if(e.key==="Enter")go1();};});
+}
 function renderQuran(){
  $("quranTitle").textContent=t("quran");
  const tabs=[["read",t("readTab"),"book"],["paras",t("parasTab"),"calendar"],["surahs",t("surahsTab"),"search"]];
@@ -1584,32 +1663,15 @@ function renderQuran(){
  $("quranParas").style.display=quranTab==="paras"?"block":"none";
  $("quranSurahs").style.display=quranTab==="surahs"?"block":"none";
  if(quranTab==="read"){
-  $("quranRead").innerHTML='<div class="ctrl-row"><span class="lbl">'+t("fontSize")+'</span><div class="stepper"><button id="fsMinus" aria-label="-">−</button><span class="v">'+quranFont+'</span><button id="fsPlus" aria-label="+">+</button></div>'
-   +'<button class="chip-btn'+(quranTr?" on":"")+'" id="trToggle">'+t("translation")+"</button></div>"
-   +'<div class="recite-row"><span class="lbl">'+t("reciter")+'</span>'
-   +'<select id="reciterSel" aria-label="'+t("reciter")+'"><option value="ar.alafasy"'+(reciter==="ar.alafasy"?" selected":"")+'>مشاری العفاسی · Alafasy</option><option value="ar.husary"'+(reciter==="ar.husary"?" selected":"")+'>محمود الحصری · Husary</option></select>'
-   +'<button class="btn primary" id="playAllBtn">'+icon("play")+t("playAll")+'</button>'
-   +'<button class="btn ghost" id="stopReciteBtn">'+t("pause")+"</button></div>"
-   +'<p class="muted">'+t("tapAyat")+"</p>"
-   +QURAN_SAMPLE.map((s,si)=>'<h2 class="sec-title">'+(lang==="ur"?s.titleUr:s.titleEn)+'</h2><div class="quran-frame">'
-     +s.ayat.map((a,i)=>'<div class="ayat" id="ayat-'+si+"-"+i+'" data-global="'+s.global[i]+'" lang="ar" dir="rtl" style="font-size:'+quranFont+'px" role="button" tabindex="0">'+a[0]+'<span class="ano">'+(i+1)+"</span></div>"
-       +(quranTr?'<div class="ayat-tr">'+a[1]+"</div>":"")).join("")+"</div>").join("")
-   +'<p class="muted" style="margin-top:12px">'+t("quranNote")+"</p>";
-  $("fsMinus").onclick=()=>{quranFont=Math.max(24,quranFont-2);store.set("quranFont",quranFont);renderQuran();};
-  $("fsPlus").onclick=()=>{quranFont=Math.min(52,quranFont+2);store.set("quranFont",quranFont);renderQuran();};
-  $("trToggle").onclick=()=>{quranTr=!quranTr;store.set("quranTr",quranTr);renderQuran();};
-  $("reciterSel").onchange=e=>{reciter=e.target.value;store.set("reciter",reciter);stopRecitation();};
-  $("playAllBtn").onclick=()=>playAyatQueue(QURAN_SAMPLE.flatMap((s,si)=>s.global.map((g,i)=>({g,el:"ayat-"+si+"-"+i}))));
-  $("stopReciteBtn").onclick=stopRecitation;
-  document.querySelectorAll(".ayat[data-global]").forEach(el=>{const go1=()=>playAyatQueue([{g:+el.dataset.global,el:el.id}]);
-   el.onclick=go1;el.onkeydown=e=>{if(e.key==="Enter")go1();};});
+  renderMushaf();
  }else if(quranTab==="paras"){
   $("quranParas").innerHTML='<p class="muted">'+t("quranNote")+'</p><div class="para-grid">'
    +PARA_NAMES.map((n,i)=>'<a class="para" href="https://quran.com/juz/'+(i+1)+'" target="_blank" rel="noopener"><span class="no">'+(i+1)+'</span><div class="nm" lang="ar" dir="rtl">'+n+'</div><div class="muted">'+t("para")+" "+(i+1)+"</div></a>").join("")+"</div>";
  }else{
   $("quranSurahs").innerHTML='<div class="search">'+icon("search")+'<input id="surahSearch" type="search" placeholder="'+t("surahSearchPh")+'" aria-label="'+t("surahSearchPh")+'"></div><div id="surahList"></div>';
   const draw=q=>{const list=SURAHS.map((n,i)=>({n,i:i+1})).filter(s=>!q||s.n.toLowerCase().includes(q)||String(s.i)===q);
-   $("surahList").innerHTML=list.map(s=>'<a class="surah-row" style="text-decoration:none;color:var(--text)" href="https://quran.com/'+s.i+'" target="_blank" rel="noopener"><span class="no">'+s.i+'</span><span class="info"><span class="nm" dir="ltr">'+s.n+'</span><div class="ds">'+t("openQuranCom")+'</div></span>'+icon("chev")+"</a>").join("")||'<p class="muted">'+t("noName")+"</p>";};
+   $("surahList").innerHTML=list.map(s=>'<button class="surah-row" style="width:100%;text-align:start;background:none;border:none;color:var(--text)" data-surah="'+s.i+'"><span class="no">'+s.i+'</span><span class="info"><span class="nm" dir="ltr">'+s.n+'</span><div class="ds">'+(lang==="ur"?"عربی + اردو ترجمہ ساتھ ساتھ":"Arabic + translation together")+'</div></span>'+icon("chev")+"</button>").join("")||'<p class="muted">'+t("noName")+"</p>";
+   $("surahList").querySelectorAll("[data-surah]").forEach(b=>b.onclick=()=>{mushafSurah=+b.dataset.surah;store.set("mushafSurah",mushafSurah);quranTab="read";renderQuran();});};
   draw("");$("surahSearch").oninput=e=>draw(e.target.value.trim().toLowerCase());
  }
 }
@@ -2490,9 +2552,9 @@ function drawGuideMsgs(){
  const last=box.lastElementChild;if(last)last.scrollIntoView({behavior:"smooth",block:"end"});
 }
 function pushGuideMsg(role,text,ref){guideMsgs.push({role:role,text:text,ref:ref||""});if(guideMsgs.length>60)guideMsgs=guideMsgs.slice(-60);store.set("guideMsgs",guideMsgs);drawGuideMsgs();}
-/* ---- v2.2 QuranEnc + HadeethEnc verified lookup (no key needed) ----
+/* ---- v2.2 Quran.com + HadeethEnc verified lookup (no key needed) ----
    Ayat reference (2:255, Surah Baqarah ayat 255, سورہ بقرہ آیت 255) ->
-   QuranEnc arabic + translation (urdu_junagarhi / english_saheeh).
+   Quran.com text_indopak + Urdu translation 234 / English 20.
    Hadith id / niyyat topic -> HadeethEnc (language ur/en) with
    attribution + grade. Any failure falls back to offline KB. */
 const GUIDE_AYAH_COUNTS=[7,286,200,176,120,165,206,75,129,109,123,111,43,52,99,128,111,110,98,135,112,78,118,64,77,227,93,88,69,60,34,30,73,54,45,83,182,88,75,85,54,53,89,59,37,35,38,29,18,45,60,49,62,55,78,96,29,22,24,13,14,11,11,18,12,12,30,52,52,44,28,28,20,56,40,31,50,40,46,42,29,19,36,25,22,17,19,26,30,20,15,21,11,8,8,19,5,8,8,11,11,8,3,9,5,4,7,3,6,3,5,4,5,6];
@@ -2529,17 +2591,18 @@ async function guideFetchJSON(url){
  finally{if(timer)clearTimeout(timer);}
 }
 const GUIDE_API_TEXT={
- ur:{ayat:"آیت",trans:"ترجمہ",src:"ماخذ: QuranEnc (اردو ترجمہ: محمد جوناگڑھی)",hadith:"حدیث",grade:"درجہ",hsrc:"ماخذ: HadeethEnc",fail:"معذرت، اس وقت آن لائن ماخذ سے آیت/حدیث نہیں مل سکی (انٹرنیٹ چیک کریں)۔ نیچے آف لائن رہنمائی دی جا رہی ہے:"},
- roman:{ayat:"Ayat",trans:"Tarjuma",src:"Source: QuranEnc (Urdu tarjuma: Muhammad Junagarhi)",hadith:"Hadith",grade:"Grade",hsrc:"Source: HadeethEnc",fail:"Mazrat, is waqt online source se ayat/hadith nahi mil saki (internet check karein). Neeche offline rehnumai di ja rahi hai:"},
- en:{ayat:"Verse",trans:"Translation",src:"Source: QuranEnc (English: Saheeh International)",hadith:"Hadith",grade:"Grade",hsrc:"Source: HadeethEnc",fail:"Sorry, the online source could not be reached right now (please check your internet). Here is the offline guidance:"}};
+ ur:{ayat:"آیت",trans:"ترجمہ",src:"ماخذ: Quran.com (اردو ترجمہ: فتح محمد جالندھری)",hadith:"حدیث",grade:"درجہ",hsrc:"ماخذ: HadeethEnc",fail:"معذرت، اس وقت آن لائن ماخذ سے آیت/حدیث نہیں مل سکی (انٹرنیٹ چیک کریں)۔ نیچے آف لائن رہنمائی دی جا رہی ہے:"},
+ roman:{ayat:"Ayat",trans:"Tarjuma",src:"Source: Quran.com (Urdu tarjuma: Fateh Muhammad Jalandhry)",hadith:"Hadith",grade:"Grade",hsrc:"Source: HadeethEnc",fail:"Mazrat, is waqt online source se ayat/hadith nahi mil saki (internet check karein). Neeche offline rehnumai di ja rahi hai:"},
+ en:{ayat:"Verse",trans:"Translation",src:"Source: Quran.com (English: Saheeh International)",hadith:"Hadith",grade:"Grade",hsrc:"Source: HadeethEnc",fail:"Sorry, the online source could not be reached right now (please check your internet). Here is the offline guidance:"}};
 async function guideApiAnswer(q){
  const al=guideAnswerLang(q);const T=GUIDE_API_TEXT[al]||GUIDE_API_TEXT.ur;
  const ayat=parseAyatRef(q);
  if(ayat){
   try{
-   const key=al==="en"?"english_saheeh":"urdu_junagarhi";
-   const j=await guideFetchJSON("https://quranenc.com/api/v1/translation/aya/"+key+"/"+ayat.surah+"/"+ayat.ayah);
-   const r=j&&j.result;
+   const trId=al==="en"?20:234;
+   const j=await guideFetchJSON("https://api.quran.com/api/v4/verses/by_key/"+ayat.surah+":"+ayat.ayah+"?language="+(al==="en"?"en":"ur")+"&translations="+trId+"&fields=text_indopak");
+   const v=j&&j.verse;
+   const r=v?{arabic_text:v.text_indopak,translation:String((v.translations&&v.translations[0]&&v.translations[0].text)||"").replace(/<[^>]+>/g,"")}:null;
    if(r&&r.arabic_text&&r.translation){
     const surahName=(typeof SURAHS!=="undefined"?SURAHS.split("|")[ayat.surah-1]:"Surah "+ayat.surah);
     return{text:r.arabic_text+"\n\n"+T.trans+": "+r.translation,ref:T.ayat+" "+ayat.surah+":"+ayat.ayah+" · "+surahName+" · "+T.src,lang:al};

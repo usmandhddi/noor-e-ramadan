@@ -2,6 +2,6 @@
  "versionCode": 13,
  "version": "2.2",
  "apkUrl": "https://usmandhddi.github.io/noor-e-ramadan/Noor-E-Ramadan.apk",
- "notesUr": "نئی اپڈیٹ v2.2: اسلامی رہنما میں QuranEnc اور HadeethEnc شامل — آیت کے لیے 2:255، حدیث کے لیے حدیث نمبر لکھیں۔ رہنما اب سادہ سوالات بھی بہتر سمجھتا ہے (نماز، وضو، استخارہ، جنازہ وغیرہ) اردو، Roman Urdu اور English میں۔",
- "notesEn": "New update v2.2: Islamic Guide uses QuranEnc and HadeethEnc — type 2:255 for a verse or a hadith number. It also understands simple everyday questions much better (namaz, wuzu, istikhara, janaza) in Urdu, Roman Urdu and English."
+ "notesUr": "نئی اپڈیٹ v2.2: قرآن اب مصحف کے صفحے کی طرح کھلے گا — عربی (انڈو پاک رسم) اوپر، اردو ترجمہ ہر آیت کے نیچے، دونوں ساتھ ساتھ۔ اسلامی رہنما میں Quran.com (اردو ترجمہ جالندھری) اور HadeethEnc شامل، اور سادہ سوالات کی سمجھ بہتر۔",
+ "notesEn": "New update v2.2: Quran now opens like a mushaf page — Arabic (Indo-Pak script) above, translation below every ayah, always together. Islamic Guide uses Quran.com (Urdu Jalandhry) and HadeethEnc, and understands simple questions better."
 }
