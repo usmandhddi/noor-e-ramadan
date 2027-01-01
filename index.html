@@ -788,25 +788,6 @@ body.eid .bottom-nav{background:color-mix(in srgb,#FFF3D6 88%,transparent)}
 .tr-toggle{display:flex;gap:0;background:var(--nested,#F1E7CE);border:1.5px solid var(--border);border-radius:999px;padding:3px;flex:none}
 .tr-toggle button{min-height:40px;padding:4px 18px;border-radius:999px;font-weight:800;font-size:14.5px;color:var(--text2)}
 .tr-toggle button.on{background:var(--gold-grad);color:#fff;box-shadow:var(--shadow)}
-
-/* v3.3 safe: compact Isal-e-Sawab card + perf basics (CSS only) */
-*{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;animation:none!important}
-.bottom-nav{background:rgba(255,253,247,.97)!important}
-[data-theme="dark"] .bottom-nav{background:rgba(10,30,24,.97)!important}
-.hero-glass,.prayer-strip{background:rgba(4,32,24,.72)!important}
-.chip,.view-cal,.hero-caption{background:rgba(4,32,24,.75)!important}
-.icon-btn,.lang-pill{background:rgba(255,255,255,.92)!important}
-.footer{margin:16px 2px 8px;padding:14px 16px 12px;border-radius:20px;box-shadow:0 6px 16px rgba(5,46,33,.25),inset 0 0 0 1px rgba(255,248,231,.3)}
-.footer::before{inset:5px;border-radius:16px}
-.footer::after{display:none}
-.footer .fcrescent{margin-bottom:2px;filter:none}
-.footer .fcrescent svg{width:26px;height:26px}
-.footer .ded{font-size:14.5px;line-height:1.9}
-.footer .ded b{display:inline;font-size:19px;line-height:1.9;margin-inline-start:4px;text-shadow:none}
-.footer .fline{margin:6px 10px 4px;font-size:11px}
-.footer .fdua-ar{font-size:16.5px;line-height:1.95}
-.footer .fdua{margin-top:2px;font-size:13px;line-height:1.95;font-weight:600}
-html,body{overflow-x:hidden}
 </style>
 </head>
 <body>
@@ -2443,7 +2424,7 @@ function drawHadithChapter(){
 /* Remote config — GitHub Pages hosting (usmandhddi/noor-e-ramadan); app still works fully offline if unreachable.
    UPDATE_CHECK_URL: JSON like {"versionCode":7,"version":"1.6","apkUrl":"https://…/Noor-E-Ramadan.apk","notesUr":"…","notesEn":"…"}
    CALENDAR_JSON_URL: JSON array (or {"schedule":[…]}) of {"day":1,"date":"2027-02-18","sehar":"05:33","iftar":"18:08"} — overrides embedded calendar, cached on device. */
-const APP_VERSION="3.3",APP_VERSION_CODE=24;
+const APP_VERSION="2.6",APP_VERSION_CODE=25;
 const UPDATE_CHECK_URL="https://usmandhddi.github.io/noor-e-ramadan/update.json";
 const CALENDAR_JSON_URL="https://usmandhddi.github.io/noor-e-ramadan/calendar.json";
 Object.assign(I18N.ur,{guideTile:"اسلامی رہنما",guideSub:"اپنے اسلامی سوالات پوچھیں",guideDesc:"روزہ، نماز، زکوٰۃ، تراویح اور رمضان کے بارے میں سوال پوچھیں — جواب قرآن و حدیث کے حوالے کے ساتھ ملے گا۔",guideModeKb:"آف لائن علمی ذخیرہ",guidePh:"اپنا سوال لکھیں…",guideWelcome:"السلام علیکم! میں آپ کا اسلامی رہنما ہوں۔ روزہ، نماز، زکوٰۃ، تراویح، سحری و افطار یا رمضان کے کسی بھی مسئلے پر سوال پوچھیں، یا نیچے دیے گئے سوالات میں سے کوئی منتخب کریں۔",guideDisclaimer:"یہ رہنمائی عام معلومات کے لیے ہے۔ فتویٰ اور ذاتی مسائل میں مستند مفتی سے ضرور تصدیق کریں۔",guideNoAnswer:"معذرت، اس سوال کا جواب میرے آف لائن ذخیرے میں نہیں ملا۔ سوال کو سادہ الفاظ میں دوبارہ لکھیں، مثلاً: «روزہ کن چیزوں سے ٹوٹتا ہے؟» یا «زکوٰۃ کا نصاب کیا ہے؟»۔ فتویٰ کے مسائل میں مستند مفتی سے رجوع کریں۔",updateTitle:"نئی اپڈیٹ دستیاب ہے",updateBtn:"اپڈیٹ ڈاؤن لوڈ کریں",updateLater:"بعد میں",appVersion:"ایپ ورژن",aboutContact:"ایپ کے بارے میں اور رابطہ",aboutApp:"نورِ رمضان — بہاولنگر",aboutBy:"تیار کردہ: عثمان",contactEmail:"ای میل",contactWhatsApp:"واٹس ایپ",contactCall:"کال کریں",contactNote:"تجاویز، مسائل یا رابطے کے لیے:",updateCheckBtn:"Update check karein",updateChecking:"اپڈیٹ چیک ہو رہی ہے…",updateLatest:"آپ کے پاس تازہ ترین ورژن ہے",updateAvailMsg:"نئی اپڈیٹ دستیاب ہے — ہوم پر بینر سے ڈاؤن لوڈ کریں",updateError:"انٹرنیٹ سے رابطہ نہیں ہوا — انٹرنیٹ آن کر کے دوبارہ کوشش کریں",updateCurrent:"موجودہ ورژن"});
