@@ -2823,7 +2823,7 @@ function setUpdateUI(pct,state){
  document.querySelectorAll(".js-update-browser").forEach(b=>{b.style.display=state==="error"?"inline-block":"none";});
 }
 window.__updateProgress=function(pct,state,msg){
- if(state==="error"||state==="installing")updateBusy=false;
+ if(state==="error"||state==="installing"||state==="permission")updateBusy=false;
  setUpdateUI(pct,state);
  if(state==="error")toast(lang==="ur"?"ڈاؤن لوڈ نہیں ہوئی — دوبارہ کوشش کریں":"Download failed — please retry");
 };
