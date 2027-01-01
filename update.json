@@ -1,7 +1,7 @@
 {
- "versionCode": 19,
- "version": "2.8",
+ "versionCode": 20,
+ "version": "2.9",
  "apkUrl": "https://usmandhddi.github.io/noor-e-ramadan/Noor-E-Ramadan.apk",
- "notesUr": "نئی اپڈیٹ v2.8: شہر کا نام ٹھیک کر دیا گیا — جو شہر آپ منتخب کریں گے وہی نام دکھے گا (مثلاً لاہور، کراچی)، محلے یا ڈویژن کا نام نہیں آئے گا۔",
- "notesEn": "New update v2.8: city name fixed — the city you select is the name shown (e.g. Lahore, Karachi), not a locality or division label."
+ "notesUr": "نئی اپڈیٹ v2.9: اپڈیٹ ڈاؤن لوڈ اور انسٹال کا مسئلہ ٹھیک کر دیا گیا — اب ڈاؤن لوڈ ایپ کے اندر فیصد کے ساتھ نظر آئے گی اور مکمل ہوتے ہی انسٹال خود کھل جائے گا۔ تمام بٹن بھی چیک کر لیے گئے ہیں۔",
+ "notesEn": "New update v2.9: update download and install fixed — the download now shows percentage inside the app and the installer opens automatically when it completes. All buttons have also been checked."
 }

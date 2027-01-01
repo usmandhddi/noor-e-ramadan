@@ -645,6 +645,15 @@ border:1px solid rgba(255,255,255,.8);box-shadow:inset 0 1px 0 rgba(255,255,255,
 .update-banner p{margin:0;font-size:14px;line-height:2;opacity:.94}
 .update-banner .ub-btns{display:flex;gap:10px;margin-top:12px}
 .update-banner .ub-dl{flex:1;min-height:50px;border-radius:999px;background:var(--gold-grad);color:#fff;font-weight:700;font-size:15px;display:flex;align-items:center;justify-content:center;text-decoration:none;box-shadow:var(--shadow)}
+.update-banner .ub-status{margin-top:10px;font-size:14px;line-height:2;font-weight:700}
+.update-banner .ub-bar{height:8px;border-radius:99px;background:rgba(255,253,245,.25);overflow:hidden;margin-top:6px;display:none}
+.update-banner .ub-bar i{display:block;height:100%;width:0;background:#F2C230;border-radius:99px;transition:width .25s}
+.update-banner .ub-browser{margin-top:10px;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid rgba(255,253,245,.6);background:transparent;color:#FFFDF5;font-weight:700;font-size:14px;display:none}
+.update-banner .ub-dl[disabled]{opacity:.55}
+.set-update-dl{margin-top:8px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.set-update-status{font-weight:700}
+.set-update-bar{flex:1 1 160px;height:8px;border-radius:99px;background:rgba(127,127,127,.3);overflow:hidden;display:none}
+.set-update-bar i{display:block;height:100%;width:0;background:#C9A227;border-radius:99px;transition:width .25s}
 .update-banner .ub-later{min-height:50px;padding:0 20px;border-radius:999px;border:1px solid rgba(255,253,245,.5);color:#FFFDF5;font-weight:700;font-size:14px}
 .guide-cta{display:flex;align-items:center;gap:14px;width:100%;text-align:start;margin-top:16px;border-radius:var(--r-lg);padding:16px 18px;color:#FFFDF5;background:linear-gradient(150deg,rgba(14,107,71,.94),rgba(6,56,46,.96));border:1px solid rgba(242,194,48,.5);box-shadow:var(--shadow-lg),inset 0 1px 0 rgba(255,255,255,.25);backdrop-filter:blur(14px) saturate(1.4);-webkit-backdrop-filter:blur(14px) saturate(1.4);transition:transform .15s var(--ease)}
 .guide-cta:active{transform:scale(.98)}
@@ -1372,7 +1381,8 @@ const t=k=>(I18N[lang]&&I18N[lang][k])||I18N.ur[k]||k;
 const pad=n=>String(n).padStart(2,"0");
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 function toast(msg){const el=$("toast");el.textContent=msg;el.classList.add("show");clearTimeout(toast._t);toast._t=setTimeout(()=>el.classList.remove("show"),2600);}
-async function shareText(text){try{if(navigator.share){await navigator.share({text});toast(t("shared"));return;}}catch(e){if(e&&e.name==="AbortError")return;}
+async function shareText(text){const na=nativeAzan();if(na&&na.shareText){try{na.shareText(text);return;}catch(e){}}
+try{if(navigator.share){await navigator.share({text});toast(t("shared"));return;}}catch(e){if(e&&e.name==="AbortError")return;}
  try{await navigator.clipboard.writeText(text);toast(t("copied"));}catch(e){const ta=document.createElement("textarea");ta.value=text;document.body.appendChild(ta);ta.select();try{document.execCommand("copy");toast(t("copied"));}catch(_){}ta.remove();}}
 function dateKey(d){return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());}
 function dayOfYear(d){return Math.floor((d-new Date(d.getFullYear(),0,0))/864e5);}
@@ -1891,8 +1901,8 @@ function updateDial(){const d=$("dial");if(!d)return;
 function enableCompass(){
  const start=()=>{window.addEventListener("deviceorientationabsolute",onOrient,true);window.addEventListener("deviceorientation",onOrient,true);toast(t("qiblaLive"));};
  try{if(window.DeviceOrientationEvent&&typeof DeviceOrientationEvent.requestPermission==="function"){
-   DeviceOrientationEvent.requestPermission().then(r=>{if(r==="granted")start();}).catch(()=>{});
- }else start();}catch(e){}
+   DeviceOrientationEvent.requestPermission().then(r=>{if(r==="granted")start();else toast(t("qiblaStatic"));}).catch(()=>toast(t("qiblaStatic")));
+ }else start();}catch(e){toast(t("qiblaStatic"));}
 }
 function onOrient(e){let h=null;
  if(typeof e.webkitCompassHeading==="number")h=e.webkitCompassHeading;
@@ -1953,19 +1963,32 @@ function renderSettings(){
  $("settingsFooter").innerHTML=footerHTML();bindLocationUI();bindContactLinks();
  $("swTheme").onclick=()=>{theme=theme==="dark"?"light":"dark";store.set("theme",theme);applyTheme();renderSettings();};
  $("swLang").onclick=toggleLang;
- const cub=$("checkUpdateBtn");if(cub)cub.onclick=async()=>{const res=$("updateCheckResult");if(res)res.textContent=t("updateChecking");cub.disabled=true;
-  const st=await checkForUpdate(true);cub.disabled=false;if(!res)return;
-  res.textContent=st==="available"?t("updateAvailMsg"):st==="latest"?t("updateLatest"):t("updateError");};
+  const cub=$("checkUpdateBtn");if(cub)cub.onclick=async()=>{const res=$("updateCheckResult");if(res)res.textContent=t("updateChecking");cub.disabled=true;
+   const st=await checkForUpdate(true);cub.disabled=false;if(!res)return;
+   if(st==="available"&&pendingUpdate){
+    const url=pendingUpdate.apkUrl||pendingUpdate.downloadUrl||pendingUpdate.url||"";
+    updateUrl=url;
+    res.innerHTML=esc(t("updateAvailMsg"))+'<div class="set-update-dl">'
+     +'<button class="btn primary js-update-dl" type="button" data-url="'+esc(url)+'">'+t("updateBtn")+'</button>'
+     +'<button class="btn ghost js-update-browser" type="button" style="display:none">'+(lang==="ur"?"براؤزر سے ڈاؤن لوڈ کریں":"Download via browser")+'</button>'
+     +'<span class="set-update-bar js-update-bar"><i></i></span></div>'
+     +'<div class="set-update-status js-update-status" role="status"></div>';
+    bindUpdateButtons(res);
+   }else res.textContent=st==="latest"?t("updateLatest"):t("updateError");};
  const sep=$("swEidPreview");if(sep)sep.onclick=()=>{store.set("eidPreview",!eidPreviewOn());applyEidTheme();renderNav();renderSettings();};
  $("swAzan").onclick=()=>{azanOn=!azanOn;store.set("azan",azanOn);if(!azanOn)stopAzan();syncNativeAzan();renderSettings();};
  const eb=$("exactBtn");if(eb)eb.onclick=()=>{const na=nativeAzan();if(na)na.openExactAlarmSettings();};
  const nb=$("notifBtn");if(nb)nb.onclick=()=>{const na=nativeAzan();if(na)na.requestNotificationPermission();setTimeout(renderSettings,1200);};
  $("testAzanBtn").onclick=()=>playAzan(lang==="ur"?"آزمائشی اذان":"Test Azan");
- $("swNotif").onclick=async()=>{notifOn=!notifOn;store.set("notif",notifOn);
-  if(notifOn){try{if("Notification"in window&&Notification.permission==="default")await Notification.requestPermission();
-   toast(Notification.permission==="granted"?t("notifOn"):t("notifDenied"));}catch(e){toast(t("notifOn"));}}
-  else toast(t("notifOff"));
-  renderSettings();};
+  $("swNotif").onclick=async()=>{notifOn=!notifOn;store.set("notif",notifOn);
+   const na=nativeAzan();
+   if(notifOn&&na){try{na.requestNotificationPermission();}catch(e){}
+    setTimeout(()=>{let ok=false;try{ok=na.hasNotificationPermission();}catch(e){}
+     toast(ok?t("notifOn"):t("notifDenied"));renderSettings();},1200);}
+   else if(notifOn){try{if("Notification"in window&&Notification.permission==="default")await Notification.requestPermission();
+    toast(("Notification"in window&&Notification.permission==="granted")?t("notifOn"):t("notifDenied"));}catch(e){toast(t("notifDenied"));}}
+   else toast(t("notifOff"));
+   renderSettings();};
 }
 function renderMore(){
  $("moreTitle").textContent=t("more");
@@ -2425,14 +2448,14 @@ function drawHadithChapter(){
 /* Remote config — GitHub Pages hosting (usmandhddi/noor-e-ramadan); app still works fully offline if unreachable.
    UPDATE_CHECK_URL: JSON like {"versionCode":7,"version":"1.6","apkUrl":"https://…/Noor-E-Ramadan.apk","notesUr":"…","notesEn":"…"}
    CALENDAR_JSON_URL: JSON array (or {"schedule":[…]}) of {"day":1,"date":"2027-02-18","sehar":"05:33","iftar":"18:08"} — overrides embedded calendar, cached on device. */
-const APP_VERSION="2.8",APP_VERSION_CODE=19;
+const APP_VERSION="2.9",APP_VERSION_CODE=20;
 Object.assign(I18N.ur,{myLocation:"میری لوکیشن",useMyLocation:"میری لوکیشن استعمال کریں",locFinding:"لوکیشن تلاش ہو رہی ہے…",locDenied:"لوکیشن کی اجازت نہیں ملی — نیچے اپنا شہر لکھ کر منتخب کریں، یا ترتیبات سے اجازت دیں۔",locSet:"شہر منتخب ہو گیا — اوقات اپڈیٹ ہو رہے ہیں",locFallback:"فی الحال بہاولنگر کے اوقات دکھائے جا رہے ہیں",locChange:"شہر بدلیں",citySearchPh:"اپنا شہر لکھیں… (مثلاً Lahore)",citySearching:"شہر تلاش ہو رہا ہے…",cityNoResult:"کوئی شہر نہیں ملا — ہجے چیک کریں",locCurrent:"موجودہ شہر",footerDuaShort:"اللہ تعالیٰ مغفرت فرمائے، آمین"});
 Object.assign(I18N.en,{myLocation:"My location",useMyLocation:"Use my location",locFinding:"Finding your location…",locDenied:"Location permission denied — type your city below, or allow location in settings.",locSet:"City set — updating times",locFallback:"Showing Bahawalnagar times for now",locChange:"Change city",citySearchPh:"Type your city… (e.g. Lahore)",citySearching:"Searching city…",cityNoResult:"No city found — check spelling",locCurrent:"Current city",footerDuaShort:"May Allah forgive him, Ameen"});
 
 const UPDATE_CHECK_URL="https://usmandhddi.github.io/noor-e-ramadan/update.json";
 const CALENDAR_JSON_URL="https://usmandhddi.github.io/noor-e-ramadan/calendar.json";
-Object.assign(I18N.ur,{guideTile:"اسلامی رہنما",guideSub:"اپنے اسلامی سوالات پوچھیں",guideDesc:"روزہ، نماز، زکوٰۃ، تراویح اور رمضان کے بارے میں سوال پوچھیں — جواب قرآن و حدیث کے حوالے کے ساتھ ملے گا۔",guideModeKb:"آف لائن علمی ذخیرہ",guidePh:"اپنا سوال لکھیں…",guideWelcome:"السلام علیکم! میں آپ کا اسلامی رہنما ہوں۔ روزہ، نماز، زکوٰۃ، تراویح، سحری و افطار یا رمضان کے کسی بھی مسئلے پر سوال پوچھیں، یا نیچے دیے گئے سوالات میں سے کوئی منتخب کریں۔",guideDisclaimer:"یہ رہنمائی عام معلومات کے لیے ہے۔ فتویٰ اور ذاتی مسائل میں مستند مفتی سے ضرور تصدیق کریں۔",guideNoAnswer:"معذرت، اس سوال کا جواب میرے آف لائن ذخیرے میں نہیں ملا۔ سوال کو سادہ الفاظ میں دوبارہ لکھیں، مثلاً: «روزہ کن چیزوں سے ٹوٹتا ہے؟» یا «زکوٰۃ کا نصاب کیا ہے؟»۔ فتویٰ کے مسائل میں مستند مفتی سے رجوع کریں۔",updateTitle:"نئی اپڈیٹ دستیاب ہے",updateBtn:"اپڈیٹ ڈاؤن لوڈ کریں",updateLater:"بعد میں",appVersion:"ایپ ورژن",aboutContact:"ایپ کے بارے میں اور رابطہ",aboutApp:"نورِ رمضان — سب کے لیے",aboutBy:"تیار کردہ: عثمان",contactEmail:"ای میل",contactWhatsApp:"واٹس ایپ",contactCall:"کال کریں",contactNote:"تجاویز، مسائل یا رابطے کے لیے:",updateCheckBtn:"Update check karein",updateChecking:"اپڈیٹ چیک ہو رہی ہے…",updateLatest:"آپ کے پاس تازہ ترین ورژن ہے",updateAvailMsg:"نئی اپڈیٹ دستیاب ہے — ہوم پر بینر سے ڈاؤن لوڈ کریں",updateError:"انٹرنیٹ سے رابطہ نہیں ہوا — انٹرنیٹ آن کر کے دوبارہ کوشش کریں",updateCurrent:"موجودہ ورژن"});
-Object.assign(I18N.en,{guideTile:"Islamic Guide",guideSub:"Ask your Islamic questions",guideDesc:"Ask about fasting, prayer, zakat, tarawih and Ramadan — answers come with Quran and hadith references.",guideModeKb:"Offline knowledge base",guidePh:"Type your question…",guideWelcome:"Assalamu alaikum! I am your Islamic Guide. Ask me about fasting, prayer, zakat, tarawih, sehar and iftar, or any Ramadan matter — or pick one of the suggested questions below.",guideDisclaimer:"This guidance is general information. For fatwa and personal matters, please confirm with a qualified mufti.",guideNoAnswer:"Sorry, I could not find this in my offline knowledge base. Please rephrase simply, e.g. \"What breaks the fast?\" or \"What is the zakat nisab?\". For fatwa matters, consult a qualified mufti.",updateTitle:"A new update is available",updateBtn:"Download update",updateLater:"Later",appVersion:"App version",aboutContact:"About & Contact",aboutApp:"Noor E Ramadan — for everyone",aboutBy:"By Usman",contactEmail:"Email",contactWhatsApp:"WhatsApp",contactCall:"Call",contactNote:"For suggestions, issues or contact:",updateCheckBtn:"Check for update",updateChecking:"Checking for update…",updateLatest:"You already have the latest version",updateAvailMsg:"A new update is available — download it from the banner on Home",updateError:"Could not reach the internet — turn internet on and try again",updateCurrent:"Current version"});
+Object.assign(I18N.ur,{guideTile:"اسلامی رہنما",guideSub:"اپنے اسلامی سوالات پوچھیں",guideDesc:"روزہ، نماز، زکوٰۃ، تراویح اور رمضان کے بارے میں سوال پوچھیں — جواب قرآن و حدیث کے حوالے کے ساتھ ملے گا۔",guideModeKb:"آف لائن علمی ذخیرہ",guidePh:"اپنا سوال لکھیں…",guideWelcome:"السلام علیکم! میں آپ کا اسلامی رہنما ہوں۔ روزہ، نماز، زکوٰۃ، تراویح، سحری و افطار یا رمضان کے کسی بھی مسئلے پر سوال پوچھیں، یا نیچے دیے گئے سوالات میں سے کوئی منتخب کریں۔",guideDisclaimer:"یہ رہنمائی عام معلومات کے لیے ہے۔ فتویٰ اور ذاتی مسائل میں مستند مفتی سے ضرور تصدیق کریں۔",guideNoAnswer:"معذرت، اس سوال کا جواب میرے آف لائن ذخیرے میں نہیں ملا۔ سوال کو سادہ الفاظ میں دوبارہ لکھیں، مثلاً: «روزہ کن چیزوں سے ٹوٹتا ہے؟» یا «زکوٰۃ کا نصاب کیا ہے؟»۔ فتویٰ کے مسائل میں مستند مفتی سے رجوع کریں۔",updateTitle:"نئی اپڈیٹ دستیاب ہے",updateBtn:"اپڈیٹ ڈاؤن لوڈ کریں",updateLater:"بعد میں",appVersion:"ایپ ورژن",aboutContact:"ایپ کے بارے میں اور رابطہ",aboutApp:"نورِ رمضان — سب کے لیے",aboutBy:"تیار کردہ: عثمان",contactEmail:"ای میل",contactWhatsApp:"واٹس ایپ",contactCall:"کال کریں",contactNote:"تجاویز، مسائل یا رابطے کے لیے:",updateCheckBtn:"Update check karein",updateChecking:"اپڈیٹ چیک ہو رہی ہے…",updateLatest:"آپ کے پاس تازہ ترین ورژن ہے",updateAvailMsg:"نئی اپڈیٹ دستیاب ہے — نیچے والے بٹن سے ڈاؤن لوڈ اور انسٹال کریں",updateError:"انٹرنیٹ سے رابطہ نہیں ہوا — انٹرنیٹ آن کر کے دوبارہ کوشش کریں",updateCurrent:"موجودہ ورژن"});
+Object.assign(I18N.en,{guideTile:"Islamic Guide",guideSub:"Ask your Islamic questions",guideDesc:"Ask about fasting, prayer, zakat, tarawih and Ramadan — answers come with Quran and hadith references.",guideModeKb:"Offline knowledge base",guidePh:"Type your question…",guideWelcome:"Assalamu alaikum! I am your Islamic Guide. Ask me about fasting, prayer, zakat, tarawih, sehar and iftar, or any Ramadan matter — or pick one of the suggested questions below.",guideDisclaimer:"This guidance is general information. For fatwa and personal matters, please confirm with a qualified mufti.",guideNoAnswer:"Sorry, I could not find this in my offline knowledge base. Please rephrase simply, e.g. \"What breaks the fast?\" or \"What is the zakat nisab?\". For fatwa matters, consult a qualified mufti.",updateTitle:"A new update is available",updateBtn:"Download update",updateLater:"Later",appVersion:"App version",aboutContact:"About & Contact",aboutApp:"Noor E Ramadan — for everyone",aboutBy:"By Usman",contactEmail:"Email",contactWhatsApp:"WhatsApp",contactCall:"Call",contactNote:"For suggestions, issues or contact:",updateCheckBtn:"Check for update",updateChecking:"Checking for update…",updateLatest:"You already have the latest version",updateAvailMsg:"A new update is available — download and install it with the button below",updateError:"Could not reach the internet — turn internet on and try again",updateCurrent:"Current version"});
 const GUIDE_CHIPS=[
  {ur:"روزہ کن چیزوں سے ٹوٹتا ہے؟",en:"What breaks the fast?"},
  {ur:"زکوٰۃ کا نصاب اور حساب کیا ہے؟",en:"What is the zakat nisab and rate?"},
@@ -2622,7 +2645,7 @@ function guideMsgHTML(m,i){
 function drawGuideMsgs(){
  const box=$("guideMsgs");if(!box)return;
  box.innerHTML=guideMsgs.map(guideMsgHTML).join("");
- box.querySelectorAll("[data-gcopy]").forEach(b=>b.onclick=async()=>{const m=guideMsgs[+b.dataset.gcopy];try{await navigator.clipboard.writeText(m.text+(m.ref?"\n"+m.ref:""));toast(t("copied"));}catch(e){shareText(m.text);}});
+ box.querySelectorAll("[data-gcopy]").forEach(b=>b.onclick=async()=>{const m=guideMsgs[+b.dataset.gcopy];const na=nativeAzan();if(na&&na.copyText){try{na.copyText(m.text+(m.ref?"\n"+m.ref:""));toast(t("copied"));}catch(e){shareText(m.text);}}else try{await navigator.clipboard.writeText(m.text+(m.ref?"\n"+m.ref:""));toast(t("copied"));}catch(e){shareText(m.text);}});
  box.querySelectorAll("[data-gshare]").forEach(b=>b.onclick=()=>{const m=guideMsgs[+b.dataset.gshare];shareText(m.text+(m.ref?"\n"+m.ref:""));});
  const last=box.lastElementChild;if(last)last.scrollIntoView({behavior:"smooth",block:"end"});
 }
@@ -2778,23 +2801,54 @@ function updateSnoozed(key){
  const sn=store.get("updateSnooze",null);
  return !!(sn&&sn.key===key&&typeof sn.until==="number"&&Date.now()<sn.until);
 }
-/* v2.1 download fix: plain <a target="_blank"> does nothing inside the
-   Android WebView (no download handler / no new-window support), so the
-   banner button now calls the native bridge first (DownloadManager),
-   then falls back to window.open, then same-window navigation. */
+/* v2.9 update flow: in-app native download with real progress in the
+   banner/settings, auto-install on completion, clear error + retry +
+   browser fallback. No silent failure (the old DownloadManager path
+   failed invisibly on a real phone). */
+let updateBusy=false,updateUrl="";
+function updateStatusEls(){return document.querySelectorAll(".js-update-status");}
+function setUpdateUI(pct,state){
+ const ur=lang==="ur";
+ let msg="";
+ if(state==="downloading")msg=(ur?"اپڈیٹ ڈاؤن لوڈ ہو رہی ہے… ":"Downloading update… ")+(pct>=0?pct+"%":"");
+ else if(state==="done")msg=ur?"ڈاؤن لوڈ مکمل — انسٹال کھل رہا ہے…":"Download complete — opening installer…";
+ else if(state==="installing")msg=ur?"انسٹالر کھل گیا ہے — Install دبائیں":"Installer opened — tap Install";
+ else if(state==="permission")msg=ur?"Install کی اجازت دیں (Allow) پھر واپس آئیں — انسٹال خود کھل جائے گا":"Allow installs, then come back — the installer will open by itself";
+ else if(state==="error")msg=ur?"ڈاؤن لوڈ نہیں ہوئی — انٹرنیٹ چیک کر کے دوبارہ کوشش کریں، یا براؤزر سے ڈاؤن لوڈ کریں":"Download failed — check internet and retry, or download via browser";
+ updateStatusEls().forEach(el=>{el.textContent=msg;});
+ document.querySelectorAll(".js-update-bar").forEach(b=>{b.style.display=(state==="downloading"||state==="done")?"block":"none";
+  const i=b.querySelector("i");if(i)i.style.width=Math.max(0,Math.min(100,pct))+"%";});
+ document.querySelectorAll(".js-update-dl").forEach(b=>{b.disabled=!!updateBusy;
+  if(state==="error")b.textContent=ur?"دوبارہ کوشش کریں":"Retry download";});
+ document.querySelectorAll(".js-update-browser").forEach(b=>{b.style.display=state==="error"?"inline-block":"none";});
+}
+window.__updateProgress=function(pct,state,msg){
+ if(state==="error"||state==="installing")updateBusy=false;
+ setUpdateUI(pct,state);
+ if(state==="error")toast(lang==="ur"?"ڈاؤن لوڈ نہیں ہوئی — دوبارہ کوشش کریں":"Download failed — please retry");
+};
+function browserDownloadUpdate(){
+ const na=nativeAzan();
+ if(na&&na.openUrl){try{na.openUrl(updateUrl);return;}catch(e){}}
+ window.open(updateUrl,"_blank","noopener");
+}
 function downloadUpdate(url){
- if(!/^https:\/\//.test(url||""))return;
- try{
-  const bridge=window.AndroidAzan;
-  if(bridge&&typeof bridge.downloadUpdate==="function"){
-   bridge.downloadUpdate(url);return;
-  }
- }catch(e){}
- try{
-  const w=window.open(url,"_blank","noopener");
-  if(w)return;
- }catch(e){}
- window.location.href=url;
+ if(!/^https:\/\//.test(url||"")){setUpdateUI(-1,"error");return;}
+ if(updateBusy)return;
+ updateUrl=url;
+ const na=nativeAzan();
+ if(na&&typeof na.downloadUpdate==="function"){
+  updateBusy=true;setUpdateUI(0,"downloading");
+  try{na.downloadUpdate(url);}catch(e){updateBusy=false;setUpdateUI(-1,"error");}
+  return;
+ }
+ /* Web version: no native installer — open the APK in the browser. */
+ setUpdateUI(100,"done");
+ window.open(url,"_blank","noopener");
+}
+function bindUpdateButtons(root){
+ (root||document).querySelectorAll(".js-update-dl").forEach(b=>{b.onclick=()=>downloadUpdate(updateUrl||b.dataset.url||"");});
+ (root||document).querySelectorAll(".js-update-browser").forEach(b=>{b.onclick=browserDownloadUpdate;});
 }
 function showUpdateBanner(j){
  pendingUpdate=j;
@@ -2804,11 +2858,18 @@ function showUpdateBanner(j){
  const banner=$("updateBanner");if(!banner)return;
  banner.innerHTML='<h3>'+icon("sparkle")+"<span>"+t("updateTitle")+" · v"+esc(j.version||key)+"</span></h3>"
   +(notes?'<p>'+esc(notes)+"</p>":"")
-  +'<div class="ub-btns"><button class="ub-dl" id="updateDownloadBtn" type="button">'+t("updateBtn")+'</button>'
+  +'<div class="ub-status js-update-status" role="status"></div>'
+  +'<div class="ub-bar js-update-bar"><i></i></div>'
+  +'<div class="ub-btns"><button class="ub-dl js-update-dl" id="updateDownloadBtn" type="button" data-url="'+esc(url)+'">'+t("updateBtn")+'</button>'
   +'<button class="ub-later" id="updateLaterBtn">'+t("updateLater")+"</button></div>";
  banner.classList.add("show");
- const db=$("updateDownloadBtn");
- if(db)db.onclick=()=>downloadUpdate(url);
+  updateUrl=url;
+  const bannerEl=$("updateBanner");
+  if(bannerEl&&!bannerEl.querySelector(".js-update-browser")){
+   const bb=document.createElement("button");bb.className="ub-browser js-update-browser";
+   bb.type="button";bb.textContent=lang==="ur"?"براؤزر سے ڈاؤن لوڈ کریں":"Download via browser";
+   bannerEl.appendChild(bb);}
+  bindUpdateButtons(bannerEl);
  const lb=$("updateLaterBtn");
  if(lb)lb.onclick=()=>{store.set("updateSnooze",{key:key,until:Date.now()+12*3600*1000});banner.classList.remove("show");};
 }
