@@ -1,7 +1,7 @@
 {
- "versionCode": 18,
- "version": "2.7",
+ "versionCode": 19,
+ "version": "2.8",
  "apkUrl": "https://usmandhddi.github.io/noor-e-ramadan/Noor-E-Ramadan.apk",
- "notesUr": "نئی اپڈیٹ v2.7: ایپ اب سب کے لیے — آپ کی لوکیشن/شہر کے حساب سے نماز، سحری و افطار اور رمضان کیلنڈر کے اوقات خود اپڈیٹ ہوں گے (شہر خود بھی منتخب کر سکتے ہیں)۔ ایصالِ ثواب والا حصہ چھوٹا فوٹر بنا دیا گیا، رابطہ مختصر اور کال/واٹس ایپ/ای میل بٹن ٹھیک کر دیے گئے۔",
- "notesEn": "New update v2.7: the app is now for everyone — prayer, Sehar/Iftar and Ramadan calendar times update for your location/city (you can also pick your city manually). Isal-e-Sawab is now a small footer, contact is compact, and Call/WhatsApp/Email buttons are fixed."
+ "notesUr": "نئی اپڈیٹ v2.8: شہر کا نام ٹھیک کر دیا گیا — جو شہر آپ منتخب کریں گے وہی نام دکھے گا (مثلاً لاہور، کراچی)، محلے یا ڈویژن کا نام نہیں آئے گا۔",
+ "notesEn": "New update v2.8: city name fixed — the city you select is the name shown (e.g. Lahore, Karachi), not a locality or division label."
 }

@@ -295,7 +295,7 @@ main{padding:0 16px calc(96px + env(safe-area-inset-bottom))}
 .switch.on{background:var(--green)}
 .switch.on::after{transform:translateX(-22px)}
 [dir="ltr"] .switch.on::after{transform:translateX(22px)}
-/* v2.7: Isal-e-Sawab — small footer line (was big ornate card in v2.6) */
+/* v2.7/v2.8: Isal-e-Sawab — small footer line (was big ornate card in v2.6) */
 .footer{text-align:center;margin:22px 6px 8px;padding:10px 12px;border-top:1px solid var(--border);color:var(--text2);font-size:13.5px;line-height:2}
 .footer .ded b{color:var(--green);font-weight:800}
 .footer .fdua{color:var(--text3)}
@@ -469,7 +469,9 @@ padding:calc(16px + env(safe-area-inset-top)) 16px 14px}
 .topbar h1{font-size:clamp(23px,6.6vw,28px);line-height:1.55;font-weight:800;letter-spacing:-.2px}
 .topbar .dateline{font-size:clamp(12.5px,3.7vw,14px);color:var(--text2);line-height:1.85;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .topbar .sub{font-size:clamp(12.5px,3.7vw,14px);line-height:1.85}
-.topbar-actions{position:relative;z-index:1;display:flex;gap:8px;align-items:center;flex:none;padding-top:4px}
+.topbar-actions{position:relative;z-index:2;display:flex;gap:10px;align-items:center;flex:none;padding-top:4px;margin-inline-start:8px}
+.topbar-actions .lang-pill,.topbar-actions .icon-btn{flex:none;position:relative;z-index:2}
+.topbar .ttl{overflow:hidden}
 .icon-btn,.lang-pill{background:rgba(255,255,255,.78);-webkit-backdrop-filter:blur(14px) saturate(1.5);backdrop-filter:blur(14px) saturate(1.5);
 border:1px solid var(--glass-border);box-shadow:var(--card-shadow),var(--glass-inset);color:var(--text)}
 [data-theme="dark"] .icon-btn,[data-theme="dark"] .lang-pill{background:rgba(22,49,37,.78)}
@@ -2423,7 +2425,7 @@ function drawHadithChapter(){
 /* Remote config — GitHub Pages hosting (usmandhddi/noor-e-ramadan); app still works fully offline if unreachable.
    UPDATE_CHECK_URL: JSON like {"versionCode":7,"version":"1.6","apkUrl":"https://…/Noor-E-Ramadan.apk","notesUr":"…","notesEn":"…"}
    CALENDAR_JSON_URL: JSON array (or {"schedule":[…]}) of {"day":1,"date":"2027-02-18","sehar":"05:33","iftar":"18:08"} — overrides embedded calendar, cached on device. */
-const APP_VERSION="2.7",APP_VERSION_CODE=18;
+const APP_VERSION="2.8",APP_VERSION_CODE=19;
 Object.assign(I18N.ur,{myLocation:"میری لوکیشن",useMyLocation:"میری لوکیشن استعمال کریں",locFinding:"لوکیشن تلاش ہو رہی ہے…",locDenied:"لوکیشن کی اجازت نہیں ملی — نیچے اپنا شہر لکھ کر منتخب کریں، یا ترتیبات سے اجازت دیں۔",locSet:"شہر منتخب ہو گیا — اوقات اپڈیٹ ہو رہے ہیں",locFallback:"فی الحال بہاولنگر کے اوقات دکھائے جا رہے ہیں",locChange:"شہر بدلیں",citySearchPh:"اپنا شہر لکھیں… (مثلاً Lahore)",citySearching:"شہر تلاش ہو رہا ہے…",cityNoResult:"کوئی شہر نہیں ملا — ہجے چیک کریں",locCurrent:"موجودہ شہر",footerDuaShort:"اللہ تعالیٰ مغفرت فرمائے، آمین"});
 Object.assign(I18N.en,{myLocation:"My location",useMyLocation:"Use my location",locFinding:"Finding your location…",locDenied:"Location permission denied — type your city below, or allow location in settings.",locSet:"City set — updating times",locFallback:"Showing Bahawalnagar times for now",locChange:"Change city",citySearchPh:"Type your city… (e.g. Lahore)",citySearching:"Searching city…",cityNoResult:"No city found — check spelling",locCurrent:"Current city",footerDuaShort:"May Allah forgive him, Ameen"});
 
@@ -2838,7 +2840,7 @@ window.addEventListener("pageshow",()=>checkForUpdate());
 window.addEventListener("online",()=>checkForUpdate());
 
 
-/* ================= v2.7 LOCATION (for everyone) =================
+/* ================= v2.7/v2.8 LOCATION (for everyone) =================
    Default/fallback: Bahawalnagar. User location (GPS or manual city)
    drives Aladhan timings, Ramadan calendar, Qibla and azan schedule.
    Cached in localStorage for offline use. Free no-key services:
@@ -2851,7 +2853,10 @@ function isFallbackLoc(){return !userLoc;}
 function tzParam(){return userLoc&&userLoc.tz?("&timezonestring="+encodeURIComponent(userLoc.tz)):"";}
 function cityLabel(){
   if(!userLoc)return t("city");
-  const nm=(lang==="ur"?(userLoc.nameUr||userLoc.name):userLoc.name)||t("myLocation");
+  /* v2.8 migration: a v2.7 manual pick may have stored a locality label
+     in nameUr; the selected name wins when we know its Urdu form. */
+  const fixedUr=(userLoc.source==="manual"&&URDU_CITY[userLoc.name])?URDU_CITY[userLoc.name]:"";
+  const nm=(lang==="ur"?(fixedUr||userLoc.nameUr||userLoc.name):userLoc.name)||t("myLocation");
   const co=(lang==="ur"?(userLoc.countryUr||userLoc.country):userLoc.country)||"";
   return co?nm+"، "+co:nm;
 }
@@ -2877,23 +2882,51 @@ function applyLocation(loc){
   renderPage(currentPage);syncNativeAzan();
   fetchLiveTimes();fetchMonthTimes();
 }
+/* v2.8: keep the name the user actually picked / city-level GPS name.
+   Reverse-geocoding a manually selected city returned locality/division
+   labels (e.g. Begumpura for Lahore, Karachi Division for Karachi). */
+const URDU_CITY={"Lahore":"لاہور","Karachi":"کراچی","Islamabad":"اسلام آباد","Rawalpindi":"راولپنڈی","Faisalabad":"فیصل آباد","Multan":"ملتان","Peshawar":"پشاور","Quetta":"کوئٹہ","Hyderabad":"حیدرآباد","Gujranwala":"گوجرانوالہ","Sialkot":"سیالکوٹ","Bahawalpur":"بہاولپور","Bahawalnagar":"بہاولنگر","Sargodha":"سرگودھا","Sukkur":"سکھر","Larkana":"لاڑکانہ","Sheikhupura":"شیخوپورہ","Rahim Yar Khan":"رحیم یار خان","Jhang":"جھنگ","Dera Ghazi Khan":"ڈیرہ غازی خان","Gujrat":"گجرات","Sahiwal":"ساہیوال","Wah Cantonment":"واہ کینٹ","Mardan":"مردان","Kasur":"قصور","Okara":"اوکاڑہ","Mingora":"مینگورہ","Nawabshah":"نواب شاہ","Chiniot":"چنیوٹ","Kotri":"کوٹری","Kamoke":"کامونکے","Hafizabad":"حافظ آباد","Sadiqabad":"صادق آباد","Mirpur Khas":"میرپور خاص","Burewala":"بورے والا","Kohat":"کوہاٹ","Khanewal":"خانیوال","Dera Ismail Khan":"ڈیرہ اسماعیل خان","Turbat":"تربت","Muzaffargarh":"مظفر گڑھ","Abbottabad":"ایبٹ آباد","Mandi Bahauddin":"منڈی بہاؤالدین","Shikarpur":"شکارپور","Jacobabad":"جیکب آباد","Jhelum":"جہلم","Khanpur":"خان پور","Khairpur":"خیرپور","Khuzdar":"خضدار","Pakpattan":"پاکپتن","Hub":"حب","Daska":"ڈسکہ","Gojra":"گوجرہ","Dadu":"دادو","Muridke":"مریدکے","Bahawalnagar District":"بہاولنگر","Vehari":"وہاڑی","Nowshera":"نوشہرہ","Khushab":"خوشاب","Charsadda":"چارسدہ","Swabi":"صوابی","Chakwal":"چکوال","Mianwali":"میانوالی","Tando Allahyar":"ٹنڈو الہ یار","Kot Addu":"کوٹ ادو","Muzaffarabad":"مظفرآباد","Mirpur":"میرپور","Gilgit":"گلگت","Skardu":"سکردو"};
+const URDU_COUNTRY={"Pakistan":"پاکستان"};
+function urduCityName(name){return URDU_CITY[name]||name||"";}
+function cleanCityName(name){
+  let n=String(name||"").trim();
+  n=n.replace(/\s+(Division|District|Tehsil)$/i,"").replace(/\s+(ڈویژن|ضلع|تحصیل)$/,"").trim();
+  return n;
+}
+function isDivisionName(name){return /(division|ڈویژن)/i.test(String(name||""));}
 async function reverseGeocode(lat,lon){
   const get=async lg=>{
     try{
       const r=await fetch("https://api.bigdatacloud.net/data/reverse-geocode-client?latitude="+lat+"&longitude="+lon+"&localityLanguage="+lg);
       if(r.ok){const j=await r.json();
-        const c=j.city||j.locality||j.principalSubdivision||"";
-        if(c)return {city:c,country:j.countryName||""};}
+        /* Prefer a true city-level name; locality is often a suburb/
+           neighbourhood (e.g. Begumpura) and principalSubdivision a
+           province/division, so they are last resorts only. */
+        let c="";
+        const admin=((j.localityInfo||{}).administrative)||[];
+        const cityAdmin=admin.find(a=>a&&a.name&&/city|town/i.test(a.description||"")&&!isDivisionName(a.name));
+        if(j.city&&!isDivisionName(j.city))c=j.city;
+        else if(cityAdmin)c=cityAdmin.name;
+        if(c)return {city:cleanCityName(c),country:j.countryName||""};
+        /* No city-level field from BigDataCloud: try Nominatim below
+           before accepting locality/subdivision labels. */
+        var bdcFallback={city:cleanCityName(j.locality||j.principalSubdivision||""),country:j.countryName||""};
+      }
     }catch(e){}
     try{ /* fallback: OpenStreetMap Nominatim, free, no key */
       const r=await fetch("https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat="+lat+"&lon="+lon+"&accept-language="+lg);
-      if(!r.ok)return null;const j=await r.json();const a=j.address||{};
-      return {city:a.city||a.town||a.village||a.county||a.state||"",country:a.country||""};
-    }catch(e){return null;}
+      if(r.ok){const j=await r.json();const a=j.address||{};
+        const c=a.city||a.town||a.village||a.municipality||a.county||a.state_district||"";
+        if(c&&!isDivisionName(c))return {city:cleanCityName(c),country:a.country||""};
+        if(a.suburb||a.neighbourhood)return {city:cleanCityName(a.suburb||a.neighbourhood),country:a.country||""};
+      }
+    }catch(e){}
+    return (typeof bdcFallback!=="undefined"&&bdcFallback&&bdcFallback.city)?bdcFallback:null;
   };
   const [ur,en]=await Promise.all([get("ur"),get("en")]);
-  return {name:(en&&en.city)||(ur&&ur.city)||"",nameUr:(ur&&ur.city)||"",
-          country:(en&&en.country)||"",countryUr:(ur&&ur.country)||""};
+  const name=(en&&en.city)||(ur&&ur.city)||"";
+  return {name,nameUr:(ur&&ur.city)||urduCityName(name),
+          country:(en&&en.country)||"",countryUr:(ur&&ur.country)||URDU_COUNTRY[(en&&en.country)||""]||""};
 }
 function locMsg(txt){const el=$("locMsg");if(el)el.textContent=txt;}
 function requestLocation(){
@@ -2916,11 +2949,12 @@ async function searchCity(q){
     const j=await r.json();const res=(j&&j.results)||[];
     if(!res.length){box.innerHTML='<div class="loc-msg">'+t("cityNoResult")+'</div>';return;}
     box.innerHTML=res.map((c,i)=>'<button type="button" data-city="'+i+'">📍 '+esc(c.name)+(c.admin1?", "+esc(c.admin1):"")+(c.country?", "+esc(c.country):"")+'</button>').join("");
-    box.querySelectorAll("[data-city]").forEach(b=>b.onclick=async()=>{
+    box.querySelectorAll("[data-city]").forEach(b=>b.onclick=()=>{
       const c=res[+b.dataset.city];
-      const g=await reverseGeocode(c.latitude,c.longitude);
-      applyLocation({lat:c.latitude,lon:c.longitude,name:c.name,nameUr:g.nameUr||c.name,
-        country:c.country||g.country,countryUr:g.countryUr,tz:c.timezone||"",source:"manual",ts:Date.now()});
+      /* v2.8: display/persist the selected city name itself; do NOT
+         reverse-geocode (that replaced Lahore with Begumpura etc.). */
+      applyLocation({lat:c.latitude,lon:c.longitude,name:c.name,nameUr:urduCityName(c.name),
+        country:c.country||"",countryUr:URDU_COUNTRY[c.country||""]||c.country||"",tz:c.timezone||"",source:"manual",ts:Date.now()});
       if(currentPage==="settings")renderSettings();
       locMsg(t("locSet"));
     });
